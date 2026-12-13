@@ -1066,8 +1066,8 @@
   },
   {
     "path": "main.py",
-    "bytes": 2728,
-    "sha256": "5887a5c2e45ff527335523c5ba36cc8486dfdbe353331096c5d6c35773c3c69b"
+    "bytes": 3106,
+    "sha256": "7aad1623e569e72a66e73a8b3db41832e038e9ee572b85bf584ee37880bb0829"
   },
   {
     "path": "model-sources.json",

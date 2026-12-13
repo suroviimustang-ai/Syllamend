@@ -46,7 +46,23 @@ def main():
     app.setStyle("Fusion")
     from voxloom.ui_language import application_settings, initialize
 
-    settings = application_settings()
+    smoke = sys.argv.index("--smoke-test") if "--smoke-test" in sys.argv else None
+    if smoke is None:
+        settings = application_settings()
+    else:
+        from pathlib import Path
+
+        from PyQt6.QtCore import QSettings, QTemporaryDir
+
+        destination = Path(sys.argv[smoke + 2])
+        destination.mkdir(parents=True, exist_ok=True)
+        # A release check must neither migrate nor modify the desktop user's preferences.
+        profile = QTemporaryDir()
+        if not profile.isValid():
+            raise OSError(profile.errorString())
+        settings = QSettings(
+            profile.filePath("settings.ini"), QSettings.Format.IniFormat
+        )
     initialize(app, settings)
     from voxloom.diagnostics import configure_logging, install_exception_handler
 
@@ -57,12 +73,7 @@ def main():
     splash = StartupSplash(screen)
     splash.show()
     app.processEvents()
-    if "--smoke-test" in sys.argv:
-        from pathlib import Path
-
-        index = sys.argv.index("--smoke-test")
-        destination = Path(sys.argv[index + 2])
-        destination.mkdir(parents=True, exist_ok=True)
+    if smoke is not None:
         splash.grab().save(str(destination / "startup-splash.png"))
     from voxloom.window import MainWindow
 
@@ -70,11 +81,10 @@ def main():
     splash.set_status(tr("Opening the workspace…"))
     show_workspace(window, screen)
     splash.finish(window)
-    if "--smoke-test" in sys.argv:
+    if smoke is not None:
         from voxloom.smoke import run
 
-        index = sys.argv.index("--smoke-test")
-        return run(app, window, sys.argv[index + 1], sys.argv[index + 2])
+        return run(app, window, sys.argv[smoke + 1], destination)
     return app.exec()
 
 
