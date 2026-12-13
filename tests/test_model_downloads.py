@@ -197,7 +197,7 @@ def test_two_instances_cannot_write_same_download(tmp_path, sandbox):
     lock = QLockFile(str(root / ".download-test.lock"))
     assert lock.tryLock(0)
     try:
-        with pytest.raises(RuntimeError, match="another VoxLoom"):
+        with pytest.raises(RuntimeError, match="another Syllamend"):
             downloads.download_model("test")
     finally:
         lock.unlock()
@@ -205,7 +205,7 @@ def test_two_instances_cannot_write_same_download(tmp_path, sandbox):
 
 def test_catalog_paths_and_urls_are_pinned():
     catalog = downloads.catalog()
-    assert "squim-objective" in catalog and len(catalog) == 9
+    assert {"squim-objective", "wespeaker-resnet34"} <= catalog.keys()
     for name, spec in catalog.items():
         assert spec["source"].startswith("https://")
         for filename, record in spec["files"].items():

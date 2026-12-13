@@ -74,7 +74,7 @@ def install_pack(
             or name not in catalog
         ):
             raise ValueError(
-                tr("This model pack is not supported by this version of VoxLoom.")
+                tr("This model pack is not supported by this version of Syllamend.")
             )
         expected = catalog[name]["files"]
         if set(names) != {"pack.json", *expected}:

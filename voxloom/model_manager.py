@@ -16,7 +16,7 @@ def create_model_manager(window, selected_model=None):
     from .modules import catalog_html
 
     dialog = W.QDialog(window)
-    dialog.setWindowTitle(tr("VoxLoom models"))
+    dialog.setWindowTitle(tr("Syllamend models"))
     layout = W.QVBoxLayout(dialog)
     intro = W.QLabel(
         tr(
@@ -24,7 +24,7 @@ def create_model_manager(window, selected_model=None):
         )
         if selected_model == "squim-objective"
         else tr(
-            "Choose a model and click Download and install. VoxLoom verifies it and makes it available automatically. Interrupted downloads can be resumed. Models stay installed when the app is updated."
+            "Choose a model and click Download and install. Syllamend verifies it and makes it available automatically. Interrupted downloads can be resumed. Models stay installed when the app is updated."
         )
     )
     intro.setWordWrap(True)
@@ -141,7 +141,7 @@ def create_model_manager(window, selected_model=None):
         url = spec["source"]
         source.setText(
             escape(
-                tr("Prepared VoxLoom pack (converted encoder)")
+                tr("Prepared Syllamend pack (converted encoder)")
                 if spec["kind"] == "pack"
                 else tr("Original model source")
             )
@@ -160,7 +160,7 @@ def create_model_manager(window, selected_model=None):
     details.setHtml(catalog_html())
     details.setToolTip(
         tr(
-            "Upstream links describe the original models. FlexSED/CLAP uses a prepared VoxLoom pack because its text encoder is converted for the app."
+            "Upstream links describe the original models. FlexSED/CLAP uses a prepared Syllamend pack because its text encoder is converted for the app."
         )
     )
     layout.addWidget(details, 1)
@@ -184,7 +184,7 @@ def create_model_manager(window, selected_model=None):
     install = W.QPushButton(tr("Install pack…"))
     install.setToolTip(
         tr(
-            "Import a previously downloaded VoxLoom ZIP. Useful when this computer has no internet connection."
+            "Import a previously downloaded Syllamend ZIP. Useful when this computer has no internet connection."
         )
     )
     install.setEnabled(window.job is None)

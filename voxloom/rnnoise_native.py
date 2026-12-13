@@ -1,6 +1,6 @@
 """Minimal C API adapter for the RNNoise binary distributed by pyrnnoise.
 
-The resampler and frame packing live in VoxLoom; audiolab is not imported.
+The resampler and frame packing live in Syllamend; audiolab is not imported.
 See THIRD_PARTY_NOTICES.md and bundled licenses for RNNoise / pyrnnoise.
 """
 

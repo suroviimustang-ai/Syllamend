@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.9.0 — Syllamend
+
+- Rename VoxLoom Studio to Syllamend in the workspace, splash screen, installers,
+  application menus and help. Existing model packs, downloaded weights and
+  preferences carry forward on Windows, macOS and Linux.
+
+- Find similar voices from a selected phrase on the active track. Audition the
+  reference and ranked matches, then select a match for editing or transcription.
+
+- Build a filter sequence inside **Process → Processing chain…**. Start from the
+  original or a previous result and choose audio, speech markers, or a timed
+  transcript of every detected fragment. Select the recognizer in the same dialog.
+- Preserve earlier edits on other channels and outside a selection when starting
+  again from the original track. Keep speech and subtitle times relative to the file.
+
 ## 0.8.0 — 2026-12-10
 
 - Estimate speech intelligibility offline with SQUIM Objective. Compare original

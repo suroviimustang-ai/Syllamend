@@ -13,7 +13,7 @@ app_version = tomllib.loads((root / "pyproject.toml").read_text("utf-8"))["proje
 ]
 bundle_models = os.environ.get("VOXLOOM_BUNDLE_MODELS", "1") != "0"
 required_assets = [
-    root / "assets/voxloom.ico",
+    root / "assets/syllamend.ico",
     root / "assets/model-catalog.json",
     root / "assets/model-downloads.json",
 ]
@@ -21,6 +21,7 @@ if bundle_models:
     required_assets += [
         root / "models/DeepFilterNet3/config.ini",
         root / "models/squim-objective/squim_objective_dns2020.pth",
+        root / "models/wespeaker-resnet34/voxceleb_resnet34.onnx",
         root / "models/flexsed/manifest.json",
         root / "models/flexsed/flexsed_as.pt",
         root / "models/flexsed/clap-text/model.safetensors",
@@ -149,26 +150,65 @@ if sys.platform == "win32":
         a.binaries,
         (Path(sys.base_prefix), Path(os.environ["SystemRoot"]) / "System32"),
     )
+exe_version = None
+if sys.platform == "win32":
+    from PyInstaller.utils.win32 import versioninfo
+
+    version_numbers = (*map(int, app_version.split(".")), 0)
+    strings = {
+        "CompanyName": "MatSoftAI",
+        "FileDescription": "Syllamend speech restoration",
+        "FileVersion": app_version,
+        "InternalName": "Syllamend",
+        "OriginalFilename": "Syllamend.exe",
+        "ProductName": "Syllamend",
+        "ProductVersion": app_version,
+    }
+    exe_version = versioninfo.VSVersionInfo(
+        ffi=versioninfo.FixedFileInfo(
+            filevers=version_numbers, prodvers=version_numbers
+        ),
+        kids=[
+            versioninfo.StringFileInfo(
+                [
+                    versioninfo.StringTable(
+                        "040904B0",
+                        [
+                            versioninfo.StringStruct(key, value)
+                            for key, value in strings.items()
+                        ],
+                    )
+                ]
+            ),
+            versioninfo.VarFileInfo(
+                [versioninfo.VarStruct("Translation", [1033, 1200])]
+            ),
+        ],
+    )
 pyz = PYZ(a.pure)
 exe = EXE(
     pyz,
     a.scripts,
     [],
     exclude_binaries=True,
-    name="VoxLoom",
+    name="Syllamend",
+    version=exe_version,
     console=False,
     debug=False,
     strip=False,
     upx=False,
-    icon=str(root / "assets/voxloom.ico") if sys.platform == "win32" else None,
+    icon=str(root / "assets/syllamend.ico") if sys.platform == "win32" else None,
 )
-coll = COLLECT(exe, a.binaries, a.datas, name="VoxLoom", strip=False, upx=False)
+coll = COLLECT(exe, a.binaries, a.datas, name="Syllamend", strip=False, upx=False)
 if sys.platform == "darwin":
     app = BUNDLE(
         coll,
-        name="VoxLoom.app",
+        name="Syllamend.app",
         bundle_identifier="org.matsoftai.voxloom",
         version=app_version,
-        icon=str(root / "assets/voxloom.icns"),
-        info_plist={"NSHighResolutionCapable": True},
+        icon=str(root / "assets/syllamend.icns"),
+        info_plist={
+            "NSHighResolutionCapable": True,
+            "CFBundleDisplayName": "Syllamend",
+        },
     )

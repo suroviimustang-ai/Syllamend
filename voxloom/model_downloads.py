@@ -27,15 +27,13 @@ def catalog():
 
 
 def model_path(name, spec=None):
-    from .modelpacks import installed_directory
-    from .processing import model_directory, resource_root, writable_models
+    from .processing import managed_model, model_directory, resource_root
 
     spec = catalog()[name] if spec is None else spec
-    installed = installed_directory(writable_models(), name)
-    if installed is not None:
-        return installed
     if spec.get("backend") == "vosk":
-        return resource_root() / "models" / spec["bundled_folder"]
+        return (
+            managed_model(name) or resource_root() / "models" / spec["bundled_folder"]
+        )
     return model_directory(name)
 
 
@@ -128,7 +126,7 @@ def fetch(url, target, *, limit, expected=None, progress=lambda *_: None):
             partial.unlink()
             start = 0
         headers = {
-            "User-Agent": "VoxLoom-Model-Downloader",
+            "User-Agent": "Syllamend-Model-Downloader",
             "Accept-Encoding": "identity",
         }
         if start:
@@ -212,7 +210,7 @@ def download_model(name, *, progress=lambda *_: None, staging_root=None):
     if not lock.tryLock(0):
         raise RuntimeError(
             tr(
-                "This model is being downloaded in another VoxLoom window. Please wait and retry."
+                "This model is being downloaded in another Syllamend window. Please wait and retry."
             )
         )
     try:

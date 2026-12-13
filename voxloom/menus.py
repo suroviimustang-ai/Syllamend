@@ -106,10 +106,15 @@ class WorkspaceMenus:
             self.idle.append(action)
 
         self.process = self.menu(bar, tr("&Process"))
+        self.link(
+            self.process, "chain", tr("Processing chain…"), window.pipeline_button
+        )
+        self.process.addSeparator()
         for key, title, button in (
             ("clean", tr("&Clean audio"), window.clean_button),
             ("normalize", tr("&Normalize audio"), window.normalize_button),
             ("speech", tr("Find &speech"), window.detect_button),
+            ("voice_search", tr("Find similar voice"), window.voice_button),
             ("events", tr("Find &events"), window.events_button),
             ("transcribe", tr("&Transcribe selection"), window.transcribe_button),
         ):
@@ -127,7 +132,7 @@ class WorkspaceMenus:
         self.action(self.process, "cancel", tr("Cancel &task"), window.cancel_job)
 
         self.about = self.menu(bar, tr("&About"))
-        self.action(self.about, "about", tr("&About VoxLoom…"), self.show_about)
+        self.action(self.about, "about", tr("&About Syllamend…"), self.show_about)
         self.action(self.about, "website", tr("Project on &GitHub"), self.open_website)
         for menu in (self.file, self.edit, self.view, self.process, self.about):
             menu.aboutToShow.connect(self.refresh)
@@ -217,19 +222,19 @@ class WorkspaceMenus:
     def show_about(self):
         W.QMessageBox.about(
             self.window,
-            tr("About VoxLoom"),
+            tr("About Syllamend"),
             tr(
-                "VoxLoom Studio {version}\n\nLocal audio cleanup, speech detection and transcription.\nProcessing runs on your computer. Model outputs should be checked by listening.\n\nMatSoftAI · GPL-3.0-only\nDependencies and models retain their own licenses, included in the application.",
+                "Syllamend {version}\n\nLocal audio cleanup, speech detection and transcription.\nProcessing runs on your computer. Model outputs should be checked by listening.\n\nMatSoftAI · GPL-3.0-only\nDependencies and models retain their own licenses, included in the application.",
                 version=__version__,
             ),
         )
 
     def open_website(self):
         if not G.QDesktopServices.openUrl(
-            C.QUrl("https://github.com/suroviimustang-ai/VoxLoom-Studio")
+            C.QUrl("https://github.com/suroviimustang-ai/Syllamend")
         ):
             self.window.error(
                 tr(
-                    "Could not open the browser. Visit github.com/suroviimustang-ai/VoxLoom-Studio."
+                    "Could not open the browser. Visit github.com/suroviimustang-ai/Syllamend."
                 )
             )

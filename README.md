@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/voxloom.png" width="112" alt="VoxLoom Studio logo">
+  <img src="assets/syllamend.png" width="112" alt="Syllamend logo">
 </p>
 
-<h1 align="center">VoxLoom Studio</h1>
+<h1 align="center">Syllamend</h1>
 
 
 <p align="center">
@@ -20,24 +20,31 @@
   <a href="docs/ARCHITECTURE.md">Architecture</a> ·
   <a href="CHANGELOG.md">Changelog</a> ·
   <a href="CONTRIBUTING.md">Contribute</a> ·
-  <a href="https://github.com/suroviimustang-ai/VoxLoom-Studio/issues">Report a bug</a>
+  <a href="https://github.com/suroviimustang-ai/Syllamend/issues">Report a bug</a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/suroviimustang-ai/VoxLoom-Studio/actions/workflows/ci.yml"><img src="https://github.com/suroviimustang-ai/VoxLoom-Studio/actions/workflows/ci.yml/badge.svg" alt="Native platform checks"></a>
+  <a href="https://github.com/suroviimustang-ai/Syllamend/actions/workflows/ci.yml"><img src="https://github.com/suroviimustang-ai/Syllamend/actions/workflows/ci.yml/badge.svg" alt="Native platform checks"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--only-blue" alt="License: GPL-3.0-only"></a>
   <a href="docs/BUILDING.md"><img src="https://img.shields.io/badge/Python-3.11-blue" alt="Python 3.11"></a>
 </p>
 
-Version 0.8.0 adds **speech intelligibility estimates** for the original and
-processed recording. Open **Models → SQUIM Objective → Download and install**
-once, then choose **Process → Speech intelligibility…** to compare the same
-speech excerpts on each channel.
+**Syllamend 0.9.0** is the first release under the new name. If you already use
+VoxLoom Studio, your language, preferences and downloaded models carry forward.
+The [previous VoxLoom release](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/tag/v0.8.0) is also available.
+
+**Process → Processing chain…** lets you clean a
+recording, mark its speech and transcribe every detected fragment in one run.
+You can also finish with audio or speech markers. [Processing chain walkthrough](docs/CLEANUP_GUIDE.md#processing-chains)
+
+To find a voice again, select one clear phrase in the
+waveform and click **Speech → Find similar voice**. Double-click a result to compare
+it with the reference. [Model setup and listening guide](docs/CLEANUP_GUIDE.md#find-a-similar-voice)
 
 ## First launch
 
-1. Download the app for your system: [Windows EXE](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.8.0/VoxLoom-Studio-0.8.0-windows-x64.exe), [Ubuntu AppImage](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.8.0/VoxLoom-Studio-0.8.0-linux-x86_64.AppImage), or [macOS Apple Silicon DMG](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.8.0/VoxLoom-Studio-0.8.0-macos-arm64.dmg).
-2. Launch VoxLoom and open **Models**. Click **Download and install** next to **Whisper Small** for multilingual speech recognition, including English and all other languages supported by that model.
+1. Download the app for your system: [Windows EXE](https://github.com/suroviimustang-ai/Syllamend/releases/download/v0.9.0/Syllamend-0.9.0-windows-x64.exe), [Ubuntu AppImage](https://github.com/suroviimustang-ai/Syllamend/releases/download/v0.9.0/Syllamend-0.9.0-linux-x86_64.AppImage), or [macOS Apple Silicon DMG](https://github.com/suroviimustang-ai/Syllamend/releases/download/v0.9.0/Syllamend-0.9.0-macos-arm64.dmg).
+2. Launch Syllamend and open **Models**. Click **Download and install** next to **Whisper Small** for multilingual speech recognition, including English and all other languages supported by that model.
 3. Optionally install **DeepFilterNet3** the same way for neural speech cleanup. Wait for **Model ready**, then use the Speech or Cleanup tab. No folder selection or restart is needed.
 
 **[Step-by-step installation guide](docs/DOWNLOADS.md) · [All modules: sources and activation](docs/MODULES.md).**
@@ -45,17 +52,15 @@ No separate Python, Git, API keys or dedicated graphics card are required.
 Downloads happen only when requested. For an offline computer, transfer verified
 ZIP packs and use **Models → Install pack…** instead.
 
-![VoxLoom workspace: original and processed tracks, speech regions and transcript](assets/screenshots/workspace.png)
+![Syllamend workspace with detected speech and a transcript](https://github.com/suroviimustang-ai/Syllamend/releases/download/v0.9.0/Syllamend-workspace.png)
 
-*Real English speech from LibriSpeech, shown with deliberately added noise (A),
-a DeepFilterNet3 result (B), detected speech regions and unedited Vosk output.
-See the [strong-noise comparison](docs/STRONG_NOISE_DEMO.md) for all audio,
-settings and recognition errors, and the [module gallery](docs/DEMO.md).
-The screenshot demonstrates the workflow, not accurate recognition. This is one example,
-not a general quality benchmark.*
+The release build captures this image from the running Windows app using
+synthetic English speech. The [startup screen](https://github.com/suroviimustang-ai/Syllamend/releases/download/v0.9.0/Syllamend-splash.png)
+comes from the same build. For an example with real speech, see the
+[LibriSpeech noise comparison](docs/STRONG_NOISE_DEMO.md) and [module gallery](docs/DEMO.md).
 
 **Compact apps and separate model packs are distributed through
-[GitHub Releases](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases).**
+[GitHub Releases](https://github.com/suroviimustang-ai/Syllamend/releases).**
 Choose a Windows EXE installer, Linux AppImage or Apple Silicon macOS DMG, then
 install the models you need through **Models → Download and install**. See the [download guide](docs/DOWNLOADS.md). Source history contains code and
 build instructions; binaries and weights are release assets. After model setup,
@@ -67,9 +72,9 @@ audio processing works offline.
 | macOS 15+ Apple Silicon | [Instructions](docs/BUILDING.md#macos-15-apple-silicon) | Native tests and interface checks passed in CI |
 | Ubuntu 24.04 x64 | [Instructions](docs/BUILDING.md#ubuntu-2404-x64) | Native tests and interface checks passed in CI |
 
-See [GitHub Actions](https://github.com/suroviimustang-ai/VoxLoom-Studio/actions)
+See [GitHub Actions](https://github.com/suroviimustang-ai/Syllamend/actions)
 for current results. CI does not replace installer testing on a clean system.
-The [first successful run on November 11, 2026](https://github.com/suroviimustang-ai/VoxLoom-Studio/actions/runs/42965738853)
+The [first successful run on November 11, 2026](https://github.com/suroviimustang-ai/Syllamend/actions/runs/42965738853)
 passed 47 tests and six simulated display configurations on each operating system.
 
 ## Features
@@ -135,8 +140,8 @@ as the workspace. Use **View → Interface language** to switch English/Russian.
 Download the sources with **Code → Download ZIP**, or clone the repository:
 
 ```bash
-git clone https://github.com/suroviimustang-ai/VoxLoom-Studio.git
-cd VoxLoom-Studio
+git clone https://github.com/suroviimustang-ai/Syllamend.git
+cd Syllamend
 ```
 
 On Windows, with Python 3.11 x64, run these commands in PowerShell from the project
@@ -173,8 +178,8 @@ The local Windows installer pipeline (`build.ps1`) requires Inno Setup 6 and an
 English Windows SAPI voice for its speech fixture. It checks mandatory weights,
 DLL imports, the frozen executable, codecs, VAD, denoisers, FlexSED and all three
 Whisper models without downloading models at runtime.
-Full installer output: `release/VoxLoom-Studio-Setup-0.8.0-Offline-win-x64.exe`.
-The same pipeline's portable output is `dist-flexsed/VoxLoom/VoxLoom.exe`;
+Full installer output: `release/Syllamend-Setup-0.9.0-Offline-win-x64.exe`.
+The same pipeline's portable output is `dist-flexsed/Syllamend/Syllamend.exe`;
 keep the entire directory.
 
 For compact EXE/AppImage/DMG packages, use `python tools/build_portable.py --compact`
@@ -212,5 +217,5 @@ to the license. Third-party code and weights retain their respective licenses.
 For developers: [Python, PowerShell and configuration standards](docs/CODING_STANDARDS.md).
 
 Repository presentation was inspired by [Nota](https://github.com/nota-daw/nota).
-VoxLoom is an independent MatSoftAI application and does not use Nota code or
-artwork. VoxLoom dependencies are listed in `THIRD_PARTY_NOTICES.md`.
+Syllamend is an independent MatSoftAI application and does not use Nota code or
+artwork. Syllamend dependencies are listed in `THIRD_PARTY_NOTICES.md`.

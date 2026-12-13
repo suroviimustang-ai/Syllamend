@@ -1,6 +1,6 @@
-# VoxLoom Studio components
+# Syllamend components
 
-VoxLoom is a separate MatSoftAI project. Its interface was developed independently
+Syllamend is a separate MatSoftAI project. Its interface was developed independently
 using Keyboard_Lab's workflow principles: transport controls, a timeline,
 selections and an event table. There are no direct runtime dependencies on
 Keyboard_Lab or SpeechCleaner. The look-ahead limiter concept was adapted from
@@ -57,7 +57,7 @@ The Russian-to-English query translator is Helsinki-NLP/opus-mt-ru-en, by the
 Helsinki-NLP / OPUS-MT authors, distributed under CC BY 4.0 as stated in the
 [pinned model card](https://huggingface.co/Helsinki-NLP/opus-mt-ru-en/tree/fbd6dc73284f95536648512cc21d57f19191961a).
 Weights are unmodified. The original card, license text and pinned provenance are
-in `licenses/OPUS-MT/`. VoxLoom adds its own reviewed glossary and a translation
+in `licenses/OPUS-MT/`. Syllamend adds its own reviewed glossary and a translation
 review dialog; this does not imply endorsement by the model authors.
 SentencePiece and sacremoses distribution notices are included in `licenses/`.
 
@@ -79,3 +79,10 @@ output. Changes to the audio for the noise/clipping demonstrations are explicitl
 listed in [the worked example](docs/DEMO.md). No private recording is used. The
 source recording and derived audio files are not included in Git. This attribution
 does not imply endorsement by LibriSpeech, LibriVox or the mirror's maintainers.
+
+## WeSpeaker voice search
+
+WeSpeaker ResNet34 speaker embeddings use the Apache-2.0 weights from
+[WeSpeaker](https://huggingface.co/Wespeaker/wespeaker-voxceleb-resnet34).
+The download catalog pins the upstream revision and SHA-256 digest.
+

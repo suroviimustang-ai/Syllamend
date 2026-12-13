@@ -7,8 +7,8 @@ The maintained release line is 0.2.x. Use the repository's private vulnerability
 reporting feature when available. Do not put sensitive reproductions or exploit
 details in public issues.
 
-Local diagnostics: `%LOCALAPPDATA%/VoxLoom/logs/voxloom.log` on Windows,
-`~/Library/Logs/VoxLoom/voxloom.log` on macOS, or
+Local diagnostics: `%LOCALAPPDATA%/Syllamend/logs/voxloom.log` on Windows,
+`~/Library/Logs/Syllamend/voxloom.log` on macOS, or
 `${XDG_STATE_HOME:-~/.local/state}/voxloom/logs/voxloom.log` on Linux, limited to 1 MiB
 with two rotated backups. Exception details may contain local paths. Review
 logs before sharing. Audio and transcripts are not deliberately logged, and

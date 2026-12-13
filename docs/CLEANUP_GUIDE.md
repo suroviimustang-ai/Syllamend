@@ -1,6 +1,23 @@
 # Cleanup and transport
 
-The controls described here are available in VoxLoom 0.5.0.
+## Find a similar voice
+
+Choose track A or B and select a phrase with one clear voice (preferably 2–5 seconds).
+Open **Speech → Find similar voice**. On a compact installation, select **WeSpeaker
+ResNet34 → Download and install** in Models on first use, then run the search again.
+The [publisher's 26.5 MB ONNX model](https://huggingface.co/Wespeaker/wespeaker-voxceleb-resnet34)
+runs locally on CPU. The full offline build includes it.
+
+Syllamend scans speech outside the selection and lists up to 20 non-overlapping
+excerpts, strongest first. The similarity column is cosine similarity between
+voice embeddings. Scores of 0.45 or higher appear by default. Choose **Show
+lower-scoring excerpts** to audition weaker candidates if available. Changing the
+microphone or background can change the ranking. Double-click a row or choose
+**Play match**, compare with **Play reference**, and use **Select on timeline**
+to work with the excerpt. In all-channel mode each channel is searched separately
+and playback uses the microphone shown in the row.
+
+## Compare and export a cleaned track
 
 Open a recording, listen to the original (track A), choose a cleanup method and
 click Clean. Processing creates track B. Compare A and B at similar loudness,
@@ -65,25 +82,41 @@ neural filters may differ slightly when run over the complete recording.
 
 ## Processing chains
 
-Set a cleanup filter and click **Add stage** beside Clean. Add normalization from
-the Level tab in the same way. Adding stages does not process audio. **Chain (N)**
-opens the list: use checkboxes to bypass stages, move them up/down, edit their
-parameters or remove them. Filter choices and captured noise profiles are snapshots;
-later changes in the main panel do not alter already added stages.
+To turn a recording into a transcript in the development version:
 
-Before clicking **Run chain**, check the input track, channel and time interval
-shown in the dialog. The first stage uses the active A/B track; subsequent stages
-use the previous result on B. The original A remains intact. To add further cleanup
-to an existing result, keep B active and run only the new stages: disable or remove
-stages that were already applied. Re-running the full chain on B applies it again.
+1. Open the recording. Choose a channel or drag over the passage you want. Leave
+   the timeline unselected to use the whole file.
+2. Open **Process → Processing chain…** or click **Chain (N)**. Leave **Start
+   from** on **A · Original**. Pick **Gentle speech cleanup** and click **Add
+   preset**, or choose a single filter and click **Add step**. You can also start
+   with an empty list to recognize speech without filtering.
+3. Under **After the filters**, choose **Mark speech and transcribe every
+   fragment**. Choose Whisper and a spoken language (or **Auto-detect**), or
+   choose Vosk and its model folder. If a recognizer is missing, open **Models…**,
+   install it and reopen the chain. Your steps are kept for the open recording.
+4. Click **Run chain**. Silero finds speech on the final audio. Each fragment
+   appears in time order in the text panel with recording-relative timestamps.
+   Listen to passages against A, review the text and export TXT or SRT.
 
-Cancel or an error stops further stages and keeps the last completed result.
-**Undo processing** returns to the result before the entire chain. Disabled stages
-are skipped. Chains currently live only in this session and are cleared when a new
-recording opens; saving user preset files is not implemented yet. **Add preset**
-appends one of three starter chains: Gentle speech cleanup, Mains hum (50 Hz), or
-Speech with clicks. Review the stages first; these are starting points, not automatic
-diagnoses. For 60 Hz hum, edit the fundamental before running the chain.
+![Processing chain with four enabled filters and Whisper set to transcribe each speech fragment](../assets/screenshots/processing-chain.png)
+
+Choose **Finish with audio** for cleanup alone, or **Mark speech on the waveform**
+to listen to detected passages without transcribing them. Use the stage checkboxes
+to bypass a filter, the arrows to change order, and **Edit stage** to adjust its
+parameters. **Add stage** in the Cleanup and Level tabs also appends a snapshot of
+the current settings and any captured noise profile.
+
+Opening the editor selects A as the starting point for repeatable comparisons.
+Select **B · Result** when you want to apply additional steps to a previous
+result. Each enabled filter receives the preceding filter's output. Edits outside
+the selected channel and time range are retained on B. A selection updates speech
+markers inside its bounds. A marker crossing an edge is trimmed, and its prior
+label is kept with its original timestamps in the text panel.
+
+Cancel stops the chain and keeps completed audio steps and any text already
+recognized. **Undo processing** restores the audio from before the chain.
+Open a new recording to start a fresh chain. For the mains-hum preset, edit the
+fundamental to match the recording (the preset starts at 50 Hz).
 
 ## Hum settings
 

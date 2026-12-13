@@ -31,7 +31,7 @@ TOP = (
     "run.ps1",
     "build.ps1",
     "build-flexsed.ps1",
-    "VoxLoom.spec",
+    "Syllamend.spec",
 )
 TOOLS = (
     "check_style.py",
@@ -102,9 +102,11 @@ def export(destination):
     paths = [ROOT / name for name in TOP]
     paths += [ROOT / "tools" / name for name in TOOLS]
     paths += [ROOT / "docs" / name for name in DOCS]
-    paths += [ROOT / "packaging/VoxLoom-FlexSED.iss"]
+    paths += [ROOT / "packaging/Syllamend-FlexSED.iss"]
     paths += [
-        ROOT / "packaging/VoxLoom-Compact.iss",
+        ROOT / "packaging/Syllamend-Compact.iss",
+        ROOT / "packaging/Syllamend-Upgrade.iss",
+        ROOT / "packaging/Syllamend.iss",
         ROOT / "packaging/tool-sources.json",
     ]
     for folder in ("voxloom", "tests", "assets", "licenses", ".github"):
@@ -186,6 +188,6 @@ def export(destination):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument(
-        "--destination", type=Path, default=ROOT / "public-export/VoxLoom-Studio"
+        "--destination", type=Path, default=ROOT / "public-export/Syllamend"
     )
     export(parser.parse_args().destination.resolve())

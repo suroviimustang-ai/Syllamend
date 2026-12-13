@@ -1,3 +1,4 @@
-"""VoxLoom Studio: offline audio tools with English and Russian interfaces."""
+"""Syllamend: offline audio tools with English and Russian interfaces."""
 
-__version__ = "0.8.0"
+APP_NAME = "Syllamend"
+__version__ = "0.9.0"

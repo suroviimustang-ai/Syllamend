@@ -9,7 +9,7 @@ from html import escape
 from .i18n import tr
 
 PACK_RELEASE = (
-    "https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.3.0/"
+    "https://github.com/suroviimustang-ai/Syllamend/releases/download/v0.9.0/"
 )
 
 
@@ -28,6 +28,15 @@ def catalog():
             )
             for key, effect in effects().items()
         ],
+        dict(
+            id="wespeaker-resnet34",
+            name="WeSpeaker ResNet34",
+            download=True,
+            upstream="https://huggingface.co/Wespeaker/wespeaker-voxceleb-resnet34",
+            instructions=tr(
+                "Models → download WeSpeaker ResNet34 → select a phrase → Speech → Find similar voice. Double-click a match to listen."
+            ),
+        ),
         dict(
             id="squim-objective",
             name="SQUIM Objective",
@@ -81,7 +90,7 @@ def catalog():
             id="whisper-base",
             name="Whisper Base",
             size="134 / 148 MB",
-            pack="VoxLoom-Models-whisper-base-v1.zip",
+            pack="Syllamend-Models-whisper-base-v1.zip",
             upstream="https://huggingface.co/Systran/faster-whisper-base",
             instructions=tr(
                 "Speech → base → English or Auto-detect → select audio → Transcribe selection. A lighter multilingual model for quick drafts; supports all languages available in Whisper Base."
@@ -99,7 +108,7 @@ def catalog():
             id="whisper-small",
             name="Whisper Small",
             size="448 / 486 MB",
-            pack="VoxLoom-Models-whisper-small-v1.zip",
+            pack="Syllamend-Models-whisper-small-v1.zip",
             upstream="https://huggingface.co/Systran/faster-whisper-small",
             instructions=tr(
                 "Models → Download and install Whisper Small → Speech → small → English or Auto-detect → Transcribe selection. The default multilingual model supports all languages available in Whisper Small."
@@ -109,7 +118,7 @@ def catalog():
             id="whisper-large-v3-turbo",
             name="Whisper Large v3 Turbo",
             size="1.50 / 1.62 GB",
-            pack="VoxLoom-Models-whisper-large-v3-turbo-v1.zip",
+            pack="Syllamend-Models-whisper-large-v3-turbo-v1.zip",
             upstream="https://huggingface.co/mobiuslabsgmbh/faster-whisper-large-v3-turbo",
             instructions=tr(
                 "Speech → large-v3-turbo → English or Auto-detect → select audio → Transcribe selection. Supports all languages available in Whisper Large v3 Turbo. Requires more memory than Base or Small."
@@ -119,7 +128,7 @@ def catalog():
             id="DeepFilterNet3",
             name="DeepFilterNet3",
             size="8 / 9 MB",
-            pack="VoxLoom-Models-DeepFilterNet3-v1.zip",
+            pack="Syllamend-Models-DeepFilterNet3-v1.zip",
             upstream="https://github.com/Rikorose/DeepFilterNet",
             instructions=tr(
                 "Cleanup → DeepFilterNet3 → Clean. Compare original A and processed B by listening. Uses 48 kHz internally; input sample rate and channel layout are preserved."
@@ -129,7 +138,7 @@ def catalog():
             id="flexsed",
             name="FlexSED + CLAP",
             size="862 / 937 MB",
-            pack="VoxLoom-Models-flexsed-v1.zip",
+            pack="Syllamend-Models-flexsed-v1.zip",
             upstream="https://huggingface.co/Higobeatz/FlexSED/tree/main/ckpts",
             instructions=tr(
                 "Events → enter descriptions separated by commas → Find events. English works directly; Russian needs the RU → EN query pack. Results are listening markers, not separated audio or transcripts."
@@ -139,8 +148,7 @@ def catalog():
             id="query-ru-en",
             name="OPUS-MT · RU → EN queries",
             size="294 / 311 MB",
-            pack="VoxLoom-Models-query-ru-en-v1.zip",
-            pack_release="https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.5.0/",
+            pack="Syllamend-Models-query-ru-en-v1.zip",
             upstream="https://huggingface.co/Helsinki-NLP/opus-mt-ru-en",
             instructions=tr(
                 "Models → Download and install OPUS-MT → Events → enter Russian sound descriptions separated by commas. Translates text locally for CLAP; also requires FlexSED. English descriptions do not need this translator."
@@ -222,7 +230,7 @@ def catalog_html():
         "<p>"
         + escape(
             tr(
-                "Use the download buttons or import a verified VoxLoom ZIP. Arbitrary .pth/.onnx files and VST plugins cannot be imported directly. UMX SE, ConvTasNet and PANNs are not integrated."
+                "Use the download buttons or import a verified Syllamend ZIP. Arbitrary .pth/.onnx files and VST plugins cannot be imported directly. UMX SE, ConvTasNet and PANNs are not integrated."
             )
         )
         + "</p>"

@@ -10,7 +10,7 @@ from PyQt6 import QtCore as C
 from PyQt6 import QtGui as G
 from PyQt6 import QtWidgets as W
 
-from . import __version__
+from . import APP_NAME, __version__
 from .audio import bounds
 from .diagnostics import LOG
 from .files import write_text_atomic
@@ -118,7 +118,7 @@ class MainWindow(W.QMainWindow):
         for filename in ["segoeui.ttf", "seguisb.ttf", "consola.ttf", "seguisym.ttf"]:
             if (fonts / filename).is_file():
                 G.QFontDatabase.addApplicationFont(str(fonts / filename))
-        bind(self, "setWindowTitle", "VoxLoom Studio · MatSoftAI")
+        bind(self, "setWindowTitle", f"{APP_NAME} · MatSoftAI")
         # Density and panel arrangement follow logical pixels, including high DPI.
         self.setMinimumSize(320, 240)
         self.setStyleSheet(STYLE)
@@ -136,6 +136,7 @@ class MainWindow(W.QMainWindow):
         self._channel = 0
         self._channel_sessions = {}
         self.pipeline_stages = []
+        self.pipeline_outcome = "audio"
         self.effect_options = {}
         self._pipeline_run = None
         self.player = Playback()
@@ -185,7 +186,7 @@ class MainWindow(W.QMainWindow):
         header = self.header_layout = W.QHBoxLayout()
         mark = W.QLabel()
         mark.setPixmap(
-            G.QPixmap(str(resource_root() / "assets/voxloom.png")).scaled(
+            G.QPixmap(str(resource_root() / "assets/syllamend.png")).scaled(
                 38,
                 38,
                 C.Qt.AspectRatioMode.KeepAspectRatio,
@@ -193,8 +194,8 @@ class MainWindow(W.QMainWindow):
             )
         )
         header.addWidget(mark)
-        header.addWidget(label("VoxLoom", "brand"))
-        self.tagline = label("STUDIO  /  SPEECH RESTORATION", "muted")
+        header.addWidget(label(APP_NAME, "brand"))
+        self.tagline = label(tr("Speech restoration"), "muted")
         header.addWidget(self.tagline)
         header.addStretch()
         self.ui_language = W.QComboBox()
@@ -306,7 +307,7 @@ class MainWindow(W.QMainWindow):
             self.pipeline_button,
             "setToolTip",
             tr(
-                "Review, reorder, edit or disable processing stages. Every stage uses the previous result; the original is preserved."
+                "Build a chain of filters, then optionally mark speech and transcribe every fragment."
             ),
         )
         channel_row.addWidget(self.pipeline_button)
@@ -521,6 +522,19 @@ class MainWindow(W.QMainWindow):
         speech_layout.addLayout(vad_fields)
         self.detect_button = self.button(tr("Find speech on track"), self.detect, True)
         speech_layout.addWidget(self.detect_button)
+        from .voice_search_ui import start_voice_search
+
+        self.voice_button = self.button(
+            tr("Find similar voice"), lambda: start_voice_search(self)
+        )
+        bind(
+            self.voice_button,
+            "setToolTip",
+            tr(
+                "Select one speaker's phrase, then search the active track for similar speech."
+            ),
+        )
+        speech_layout.addWidget(self.voice_button)
         speech_layout.addWidget(label(tr("02  SPEECH TO TEXT"), "section"))
         self.asr_backend = W.QComboBox()
         add_item(self.asr_backend, "Whisper", "whisper")
@@ -723,9 +737,7 @@ class MainWindow(W.QMainWindow):
         transcript_box = self.transcript_box = W.QWidget()
         text_layout = W.QVBoxLayout(transcript_box)
         text_layout.setContentsMargins(6, 0, 0, 0)
-        transcript_title = self.transcript_title = label(
-            tr("SELECTION TRANSCRIPT"), "section"
-        )
+        transcript_title = self.transcript_title = label(tr("TRANSCRIPT"), "section")
         transcript_title.setWordWrap(True)
         text_layout.addWidget(transcript_title)
         self.transcript = W.QTextEdit()
@@ -776,7 +788,7 @@ class MainWindow(W.QMainWindow):
             self.statusBar(),
             "showMessage",
             tr(
-                "VoxLoom Studio {v0} · Offline  •  MatSoftAI  |  Ctrl+wheel: zoom  •  Space: play/pause",
+                "Syllamend {v0} · Offline  •  MatSoftAI  |  Ctrl+wheel: zoom  •  Space: play/pause",
                 v0=__version__,
             ),
         )
@@ -922,7 +934,7 @@ class MainWindow(W.QMainWindow):
 
     def refresh(self):
         loaded, busy = self.source is not None, self.job is not None
-        self.pipeline_button.setEnabled(not busy)
+        self.pipeline_button.setEnabled(loaded and not busy)
         bind(
             self.pipeline_button,
             "setText",
@@ -993,6 +1005,7 @@ class MainWindow(W.QMainWindow):
         self.stop_button.setEnabled(self.playback_available())
         self.a_b.model().item(1).setEnabled(self.result is not None)
         self.noise_button.setEnabled(loaded and self.selection is not None and not busy)
+        self.voice_button.setEnabled(loaded and self.selection is not None and not busy)
         self.transcribe_button.setEnabled(
             loaded
             and (bool(count) if batch else self.selection is not None)
@@ -1020,7 +1033,7 @@ class MainWindow(W.QMainWindow):
     def error(self, text):
         text = text or tr("Processing error.")
         bind(self.message, "setText", str(text).splitlines()[0][:180])
-        W.QMessageBox.warning(self, "VoxLoom Studio", text)
+        W.QMessageBox.warning(self, APP_NAME, text)
 
     def open_file(self):
         if self.job:
@@ -1053,6 +1066,7 @@ class MainWindow(W.QMainWindow):
             self.reset_channels()
             self.result = self.previous = self.noise = None
             self.pipeline_stages.clear()
+            self.pipeline_outcome = "audio"
             self.regions, self.selection, self.region_index = [], None, -1
             self.timeline.selection = None
             self.timeline.cursor = 0.0
@@ -1182,7 +1196,8 @@ class MainWindow(W.QMainWindow):
             if output.shape != selected.shape or not np.isfinite(output).all():
                 raise ValueError(tr("Invalid processing result."))
             self.previous = self.result
-            updated = current.copy()
+            # Reading from A for a repeat run must preserve earlier B edits elsewhere.
+            updated = (self.result if self.result is not None else current).copy()
             # Short edge fades avoid clicks on partial edits; the file edges are untouched.
             fade = min(round(self.rate * 0.005), (b - a) // 2)
             if a > 0 and fade:
@@ -1210,25 +1225,30 @@ class MainWindow(W.QMainWindow):
             **({"on_finished": on_finished} if on_finished is not None else {}),
         )
 
-    def cleanup_request(self):
+    def cleanup_request(self, method=None):
+        method = method or self.method.currentData()
         return dict(
             action="denoise",
-            method=self.method.currentData(),
+            method=method,
             strength=self.strength.value() / 100,
             hum_frequency=self.hum_frequency.value(),
             hum_harmonics=self.hum_harmonics.value(),
             low_cut=self.low_cut.value(),
-            effect_options=dict(self.effect_options.get(self.method.currentData(), {})),
+            effect_options=dict(self.effect_options.get(method, {})),
         )
 
-    def normalization_request(self):
+    def normalization_request(self, mode=None):
+        current = self.norm_mode.currentData()
+        mode = mode or current
         return dict(
             action="normalize",
-            mode=self.norm_mode.currentData(),
-            target=self.target.value(),
+            mode=mode,
+            target=self.target.value()
+            if mode == current
+            else (-1 if mode == "peak" else -16),
         )
 
-    def add_pipeline_stage(self, action):
+    def add_pipeline_stage(self, action, method=None):
         if self.source is None or self.job:
             return
         from .pipeline import Stage
@@ -1236,9 +1256,9 @@ class MainWindow(W.QMainWindow):
         if len(self.pipeline_stages) >= 32:
             return self.error(tr("A chain can contain up to 32 stages."))
         request = (
-            self.cleanup_request()
+            self.cleanup_request(method)
             if action == "denoise"
-            else self.normalization_request()
+            else self.normalization_request(method)
         )
         noise = None
         if request.get("method") == "spectral" and self.use_noise.isChecked():
@@ -1255,9 +1275,10 @@ class MainWindow(W.QMainWindow):
             tr("Stage added. Open Chain to review and run the sequence."),
         )
         self.refresh()
+        return True
 
     def show_pipeline(self):
-        if self.job:
+        if self.source is None or self.job:
             return
         from .pipeline import PipelineDialog
 
@@ -1265,7 +1286,40 @@ class MainWindow(W.QMainWindow):
         dialog.exec()
         dialog.deleteLater()
 
-    def run_pipeline(self):
+    def chain_model_issue(self, outcome):
+        if any(
+            s.enabled
+            and s.request.get("method") == "deepfilter"
+            and s.request["strength"] > 0
+            for s in self.pipeline_stages
+        ):
+            from .model_downloads import ready
+
+            if not ready("DeepFilterNet3"):
+                return "DeepFilterNet3", tr(
+                    "DeepFilterNet3 is missing. Open Models → Download and install, or import an offline pack."
+                )
+        if outcome != "text":
+            return None, ""
+        if self.asr_backend.currentData() == "vosk":
+            from .vosk_speech import validate_model_path
+
+            try:
+                validate_model_path(self.vosk_model_path)
+            except (OSError, ValueError) as exc:
+                return None, str(exc)
+        else:
+            from .processing import whisper_ready
+
+            model = self.asr_model.currentText()
+            if not whisper_ready(model):
+                return f"whisper-{model}", tr(
+                    "Whisper {v0} is missing or damaged. Open Models → Download and install, or import an offline pack.",
+                    v0=model,
+                )
+        return None, ""
+
+    def run_pipeline(self, outcome="audio", input_track="original"):
         if self.source is None or self.job or self._pipeline_run is not None:
             return
         from .pipeline import Stage
@@ -1273,9 +1327,20 @@ class MainWindow(W.QMainWindow):
         stages = [
             Stage(dict(s.request), s.noise) for s in self.pipeline_stages if s.enabled
         ]
-        if not stages:
+        if not stages and outcome == "audio":
             return
-        self._pipeline_run = dict(stages=stages, index=0, before=self.result)
+        _, issue = self.chain_model_issue(outcome)
+        if issue:
+            return self.error(issue)
+        if input_track == "result" and self.result is None:
+            return
+        self.a_b.setCurrentIndex(self.a_b.findData(input_track))
+        if not stages:
+            self.detect(in_selection=True, transcribe=outcome == "text")
+            return
+        self._pipeline_run = dict(
+            stages=stages, index=0, before=self.result, outcome=outcome
+        )
         self._run_pipeline_step()
 
     def _run_pipeline_step(self):
@@ -1295,6 +1360,11 @@ class MainWindow(W.QMainWindow):
                 self.previous = state["before"]
             if not success or state["index"] == len(state["stages"]):
                 self._pipeline_run = None
+                if success and state["outcome"] != "audio":
+                    self.detect(
+                        in_selection=True, transcribe=state["outcome"] == "text"
+                    )
+                    return
                 bind(
                     self.message,
                     "setText",
@@ -1430,20 +1500,43 @@ class MainWindow(W.QMainWindow):
         bind(self.message, "setText", tr("Last processing step undone."))
         self.refresh()
 
-    def detect(self):
-        if self.source is None:
+    def detect(self, *, in_selection=False, transcribe=False):
+        if self.source is None or self.job:
             return
+        a, b = self.processing_range() if in_selection else (0, len(self.source))
+        found = []
 
         def completed(response, output):
-            self.regions = [Region(**r) for r in response["regions"]]
+            start, end = a / self.rate, b / self.rate
+            for entry in response["regions"]:
+                left = max(start, start + entry["start"])
+                right = min(end, start + entry["end"])
+                if right > left:
+                    found.append(Region(left, right, entry.get("text", "")))
+            if in_selection:
+                self._transcript_region = None
+                kept = self.markers_outside_range(start, end)
+                self.regions = sorted([*kept, *found], key=lambda r: r.start)
+            else:
+                self.regions = found
             self.update_regions()
-            self.select_range(0, 0)
+            if not in_selection:
+                self.select_range(0, 0)
             self.region_tabs.setCurrentIndex(0)
             if self._narrow_results:
                 self.results_tabs.setCurrentWidget(self.regions_box)
-            response["message"] = tr(
-                "Speech regions found: {v0}.", v0=len(self.regions)
+            response["message"] = (
+                tr("Speech regions found: {v0}.", v0=len(found))
+                if found
+                else tr(
+                    "No speech found in this range. Try a lower speech threshold in the Speech tab."
+                )
             )
+
+        def finish(success):
+            if success and found:
+                self.transcribe_all.setChecked(True)
+                self.transcribe_found_regions(found)
 
         self.run_job(
             {
@@ -1454,8 +1547,42 @@ class MainWindow(W.QMainWindow):
             },
             tr("Silero VAD: finding speech…"),
             completed,
-            self.selected_audio(),
+            self.selected_audio()[a:b],
+            **({"on_finished": finish} if transcribe else {}),
         )
+
+    def markers_outside_range(self, start, end):
+        """Retain untouched markers and trim older markers crossing a selection edge."""
+        kept = []
+        for region in self.regions:
+            if region.end <= start or end <= region.start:
+                kept.append(region)
+                continue
+            if start <= region.start and region.end <= end:
+                continue
+            # A handwritten label cannot reliably be split at a time boundary.
+            # Keep its original text with its full interval in the transcript.
+            if region.text:
+                caption = tr("[{v0:.3f}–{v1:.3f} s]", v0=region.start, v1=region.end)
+                cursor = self.transcript.textCursor()
+                cursor.movePosition(G.QTextCursor.MoveOperation.End)
+                cursor.insertText(f"\n{caption}\n{region.text}\n")
+            for left, right in ((region.start, start), (end, region.end)):
+                if left < right:
+                    segments = [
+                        s
+                        for s in region.segments
+                        if left <= s["start"] and s["end"] <= right
+                    ]
+                    kept.append(
+                        Region(
+                            left,
+                            right,
+                            " ".join(s["text"].strip() for s in segments),
+                            segments,
+                        )
+                    )
+        return kept
 
     def update_regions(self):
         self.timeline.regions = self.regions
@@ -1804,10 +1931,10 @@ class MainWindow(W.QMainWindow):
             self.selected_audio()[a:b],
         )
 
-    def transcribe_found_regions(self):
-        if not self.regions or self.source is None or self.job:
+    def transcribe_found_regions(self, regions=None):
+        regions = list(self.regions if regions is None else regions)
+        if not regions or self.source is None or self.job:
             return
-        regions = list(self.regions)
         received = set()
         channel = self.channel.currentText()
         track = self.a_b.currentText()
@@ -2025,9 +2152,9 @@ class MainWindow(W.QMainWindow):
             return
         paths, _ = W.QFileDialog.getOpenFileNames(
             self,
-            tr("Select VoxLoom model packs from GitHub Releases"),
+            tr("Select Syllamend model packs from GitHub Releases"),
             "",
-            "VoxLoom model packs (*.zip)",
+            tr("Syllamend model packs (*.zip)"),
         )
         if not paths:
             return

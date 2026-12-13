@@ -10,16 +10,16 @@ from PyQt6.QtWidgets import QApplication
 
 root = Path(__file__).resolve().parents[1]
 app = QApplication([])
-renderer = QSvgRenderer(str(root / "assets" / "voxloom.svg"))
+renderer = QSvgRenderer(str(root / "assets" / "syllamend.svg"))
 canvas = QImage(512, 512, QImage.Format.Format_ARGB32)
 canvas.fill(Qt.GlobalColor.transparent)
 painter = QPainter(canvas)
 renderer.render(painter)
 painter.end()
-canvas.save(str(root / "assets" / "voxloom.png"))
-Image.open(root / "assets" / "voxloom.png").save(
-    root / "assets" / "voxloom.ico",
+canvas.save(str(root / "assets" / "syllamend.png"))
+Image.open(root / "assets" / "syllamend.png").save(
+    root / "assets" / "syllamend.ico",
     sizes=[(16, 16), (24, 24), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)],
 )
-Image.open(root / "assets" / "voxloom.png").save(root / "assets" / "voxloom.icns")
-print("Created VoxLoom icon")
+Image.open(root / "assets" / "syllamend.png").save(root / "assets" / "syllamend.icns")
+print("Created Syllamend icon")

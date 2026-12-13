@@ -57,21 +57,23 @@ def main():
             [
                 compiler,
                 f"/DAppVersion={version}",
-                f"/DBundleDir={ROOT / 'dist-native/VoxLoom'}",
-                ROOT / "packaging/VoxLoom-Compact.iss",
+                f"/DBundleDir={ROOT / 'dist-native/Syllamend'}",
+                ROOT / "packaging/Syllamend-Compact.iss",
             ]
         )
-        target = OUTPUT / f"VoxLoom-Studio-{version}-windows-x64.exe"
+        target = OUTPUT / f"Syllamend-{version}-windows-x64.exe"
     elif sys.platform == "darwin":
         if platform.machine() != "arm64":
             raise RuntimeError("The macOS release targets Apple Silicon")
-        target = OUTPUT / f"VoxLoom-Studio-{version}-macos-arm64.dmg"
+        target = OUTPUT / f"Syllamend-{version}-macos-arm64.dmg"
         with tempfile.TemporaryDirectory(
             prefix="dmg-", dir=ROOT / "artifacts"
         ) as stage:
             stage = Path(stage)
             shutil.copytree(
-                ROOT / "dist-native/VoxLoom.app", stage / "VoxLoom.app", symlinks=True
+                ROOT / "dist-native/Syllamend.app",
+                stage / "Syllamend.app",
+                symlinks=True,
             )
             (stage / "Applications").symlink_to("/Applications")
             run(
@@ -79,7 +81,7 @@ def main():
                     "hdiutil",
                     "create",
                     "-volname",
-                    "VoxLoom Studio",
+                    "Syllamend",
                     "-srcfolder",
                     stage,
                     "-format",
@@ -95,21 +97,21 @@ def main():
         if platform.machine() not in ("x86_64", "AMD64"):
             raise RuntimeError("The Linux release targets x86_64")
         tool, runtime = download_tool("appimagetool"), download_tool("appimage-runtime")
-        target = OUTPUT / f"VoxLoom-Studio-{version}-linux-x86_64.AppImage"
+        target = OUTPUT / f"Syllamend-{version}-linux-x86_64.AppImage"
         with tempfile.TemporaryDirectory(
             prefix="appdir-", dir=ROOT / "artifacts"
         ) as temporary:
-            appdir = Path(temporary) / "VoxLoom.AppDir"
-            payload = appdir / "usr/lib/voxloom"
-            shutil.copytree(ROOT / "dist-native/VoxLoom", payload, symlinks=True)
-            shutil.copy2(ROOT / "assets/voxloom.png", appdir / "voxloom.png")
-            (appdir / "voxloom.desktop").write_text(
-                "[Desktop Entry]\nType=Application\nName=VoxLoom Studio\nExec=VoxLoom\nIcon=voxloom\nCategories=AudioVideo;Audio;\nTerminal=false\n",
+            appdir = Path(temporary) / "Syllamend.AppDir"
+            payload = appdir / "usr/lib/syllamend"
+            shutil.copytree(ROOT / "dist-native/Syllamend", payload, symlinks=True)
+            shutil.copy2(ROOT / "assets/syllamend.png", appdir / "syllamend.png")
+            (appdir / "syllamend.desktop").write_text(
+                "[Desktop Entry]\nType=Application\nName=Syllamend\nExec=Syllamend\nIcon=syllamend\nCategories=AudioVideo;Audio;\nTerminal=false\n",
                 encoding="utf-8",
             )
             launcher = appdir / "AppRun"
             launcher.write_text(
-                '#!/bin/sh\nAPPDIR="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"\nexec "$APPDIR/usr/lib/voxloom/VoxLoom" "$@"\n',
+                '#!/bin/sh\nAPPDIR="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"\nexec "$APPDIR/usr/lib/syllamend/Syllamend" "$@"\n',
                 encoding="utf-8",
             )
             launcher.chmod(0o755)

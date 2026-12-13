@@ -42,29 +42,29 @@ catalog = read("assets/model-catalog.json")["models"]
 bundled_files = 0
 for model, specification in catalog.items():
     for relative, expected in specification["files"].items():
-        path = ROOT / "dist-flexsed/VoxLoom/_internal/models" / model / relative
+        path = ROOT / "dist-flexsed/Syllamend/_internal/models" / model / relative
         content = path.read_bytes()
         if path.suffix.lower() in {".json", ".txt", ".ini"}:
             content = content.replace(b"\r\n", b"\n")
         assert len(content) == expected["bytes"], path
         assert hashlib.sha256(content).hexdigest() == expected["sha256"], path
         bundled_files += 1
-installer = ROOT / f"release/VoxLoom-Studio-Setup-{VERSION}-Offline-win-x64.exe"
+installer = ROOT / f"release/Syllamend-Setup-{VERSION}-Offline-win-x64.exe"
 assert installer.is_file() and installer.stat().st_size > 1024**3
-checkpoint = ROOT / "dist-flexsed/VoxLoom/_internal/models/flexsed/flexsed_as.pt"
+checkpoint = ROOT / "dist-flexsed/Syllamend/_internal/models/flexsed/flexsed_as.pt"
 assert (
     digest(checkpoint)
     == "5ec9a9b67ae3e612810ce150de06cd517ff7c8b1c640ba39a1422aa1e9040c32"
 )
 text_model = Path("models/flexsed/clap-text/model.safetensors")
 assert digest(ROOT / text_model) == digest(
-    ROOT / "dist-flexsed/VoxLoom/_internal" / text_model
+    ROOT / "dist-flexsed/Syllamend/_internal" / text_model
 )
 whisper_models = {}
 for name in ("base", "small", "large-v3-turbo"):
     relative = Path("models") / f"whisper-{name}" / "model.bin"
     expected = digest(ROOT / relative)
-    assert expected == digest(ROOT / "dist-flexsed/VoxLoom/_internal" / relative)
+    assert expected == digest(ROOT / "dist-flexsed/Syllamend/_internal" / relative)
     whisper_models[name] = expected
 report = dict(
     version=VERSION + "-Offline",

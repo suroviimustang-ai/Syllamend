@@ -2,7 +2,7 @@
 
 Measured 2026-11-30 (Whisper); Vosk added 2026-12-03. One public English clip, ten variants, all returned text. This is a deliberately severe example, not a general benchmark.
 
-![VoxLoom 0.6.0 with Vosk and detected speech](../assets/benchmarks/strong-noise/images/vosk-cleanup.png)
+![VoxLoom Studio 0.6.0 with Vosk and detected speech](../assets/benchmarks/strong-noise/images/vosk-cleanup.png)
 
 The screenshot shows the real application after DeepFilterNet3 processing, actual VAD markers and unedited Vosk output. It illustrates operation, not accurate recognition: the stress test still has many errors.
 
@@ -31,7 +31,7 @@ Whisper Large-v3-Turbo with adaptive SpectralGate had the lowest WER on the nois
 
 ## Speech intelligibility estimates
 
-On 2026-12-10, the VoxLoom assessment worker compared the noisy WAV above with
+On 2026-12-10, the Syllamend assessment worker compared the noisy WAV above with
 two filtered versions. Silero found speech on the noisy track. Both runs scored
 the same six mono excerpts (14.71 s total) with SQUIM Objective. The model used
 only the waveform being scored. The clean recording and transcript were used

@@ -15,12 +15,12 @@ def main():
     parser.add_argument("--packs", type=Path, required=True)
     args = parser.parse_args()
     if sys.platform == "darwin":
-        executable = ROOT / "dist-native/VoxLoom.app/Contents/MacOS/VoxLoom"
+        executable = ROOT / "dist-native/Syllamend.app/Contents/MacOS/Syllamend"
     else:
         executable = (
             ROOT
-            / "dist-native/VoxLoom"
-            / ("VoxLoom.exe" if sys.platform == "win32" else "VoxLoom")
+            / "dist-native/Syllamend"
+            / ("Syllamend.exe" if sys.platform == "win32" else "Syllamend")
         )
     folder = ROOT / "artifacts/native-verification"
     folder.mkdir(parents=True, exist_ok=True)
@@ -40,7 +40,7 @@ def main():
     )
     for name in ("PYTHONHOME", "PYTHONPATH", "VIRTUAL_ENV", "CONDA_PREFIX"):
         environment.pop(name, None)
-    packs = sorted(args.packs.glob("VoxLoom-Models-*.zip"))
+    packs = sorted(args.packs.glob("Syllamend-Models-*.zip"))
     if len(packs) != 6:
         raise RuntimeError("Expected all six verified model packs")
     request = folder / "request.json"

@@ -160,9 +160,9 @@
     "flexsed": {
       "kind": "pack",
       "name": "FlexSED + CLAP",
-      "source": "https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/tag/v0.6.0",
+      "source": "https://github.com/suroviimustang-ai/Syllamend/releases/tag/v0.6.0",
       "upstream": "https://huggingface.co/Higobeatz/FlexSED",
-      "url": "https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.6.0/VoxLoom-Models-flexsed-v1.zip",
+      "url": "https://github.com/suroviimustang-ai/Syllamend/releases/download/v0.6.0/VoxLoom-Models-flexsed-v1.zip",
       "bytes": 862498662,
       "sha256": "7fb8ccb017768dc285cfa3002736bd9249cd7d1d136152b555a6c2ff13ed57b8",
       "max_bytes": 862498662,
@@ -340,6 +340,18 @@
       },
       "backend": "vosk",
       "bundled_folder": "vosk-model-small-ru-0.22"
+    },
+    "wespeaker-resnet34": {
+      "kind": "files",
+      "name": "WeSpeaker ResNet34",
+      "source": "https://huggingface.co/Wespeaker/wespeaker-voxceleb-resnet34",
+      "files": {
+        "voxceleb_resnet34.onnx": {
+          "bytes": 26534127,
+          "sha256": "9fea6516d7ad6bf0a76c7689f5a49b65d330fad6dde96c91bb4435ffbfe056a1",
+          "url": "https://huggingface.co/Wespeaker/wespeaker-voxceleb-resnet34/resolve/ff1ac5bca8ef11e90662b879aa923979e0bd277b/voxceleb_resnet34.onnx"
+        }
+      }
     },
     "squim-objective": {
       "kind": "files",

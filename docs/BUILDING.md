@@ -2,7 +2,7 @@
 
 
 The Git source tree contains code and documentation. Ready-made apps and optional
-model packs are published separately in [GitHub Releases](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases).
+model packs are published separately in [GitHub Releases](https://github.com/suroviimustang-ai/Syllamend/releases).
 Build natively on each target OS: PyInstaller is not a cross-compiler.
 The full source-build commands below prepare all models; compact builds can skip
 both model-preparation scripts and use the section below.
@@ -65,7 +65,7 @@ Build a portable directory without Inno Setup:
 .venv311/Scripts/python tools/build_portable.py
 ```
 
-Output: `dist-native/VoxLoom/VoxLoom.exe`; keep the **entire directory**.
+Output: `dist-native/Syllamend/Syllamend.exe`; keep the **entire directory**.
 To build your own installer, install Inno Setup 6 and an English Windows SAPI voice
 for the speech fixture, then run `./build.ps1`. Do not commit the installer or weights.
 
@@ -91,7 +91,7 @@ python main.py
 python tools/build_portable.py
 ```
 
-Output: `dist-native/VoxLoom.app`. CUDA is not used; Whisper selects a supported CPU
+Output: `dist-native/Syllamend.app`. CUDA is not used; Whisper selects a supported CPU
 compute type. Apple Developer ID signing and notarization are not part of this local
 build procedure. The resulting app is not guaranteed to run on macOS versions older
 than those supported by the Python, Qt and wheels used to build it.
@@ -123,8 +123,8 @@ python main.py
 python tools/build_portable.py
 ```
 
-Output: `dist-native/VoxLoom/VoxLoom` and its adjacent libraries. Launch it with
-`./dist-native/VoxLoom/VoxLoom`. The build uses the host OS's glibc; supporting an
+Output: `dist-native/Syllamend/Syllamend` and its adjacent libraries. Launch it with
+`./dist-native/Syllamend/Syllamend`. The build uses the host OS's glibc; supporting an
 older Ubuntu release requires building and testing on that release.
 
 ## Checks and troubleshooting

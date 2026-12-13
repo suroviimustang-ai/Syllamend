@@ -33,36 +33,63 @@ def resource_root() -> Path:
 
 
 def model_directory(name: str) -> Path:
-    from .modelpacks import installed_directory
-
-    installed = installed_directory(writable_models(), name)
+    installed = managed_model(name)
     if installed is not None:
         return installed
     bundled = resource_root() / "models" / name
-    return bundled if bundled.is_dir() else writable_models() / name
+    if bundled.is_dir():
+        return bundled
+    roots = model_roots()
+    return next(
+        (root / name for root in roots if (root / name).is_dir()), roots[0] / name
+    )
 
 
-def writable_models() -> Path:
-    override = os.environ.get("VOXLOOM_MODEL_HOME")
+def managed_model(name: str) -> Path | None:
+    from .modelpacks import installed_directory
+
+    for root in model_roots():
+        directory = installed_directory(root, name)
+        if directory is not None:
+            return directory
+    return None
+
+
+def model_roots() -> tuple[Path, ...]:
+    variable = (
+        "SYLLAMEND_MODEL_HOME"
+        if os.environ.get("SYLLAMEND_MODEL_HOME")
+        else "VOXLOOM_MODEL_HOME"
+    )
+    override = os.environ.get(variable)
     if override:
         path = Path(override).expanduser()
         if not path.is_absolute():
-            raise ValueError(tr("VOXLOOM_MODEL_HOME must be an absolute path"))
-        return path
+            raise ValueError(
+                tr("{variable} must be an absolute path", variable=variable)
+            )
+        return (path,)
     if not getattr(sys, "frozen", False):
-        return resource_root() / "models"
+        return (resource_root() / "models",)
     if sys.platform == "win32":
-        return (
-            Path(os.environ.get("LOCALAPPDATA", str(Path.home())))
-            / "VoxLoom"
-            / "models"
-        )
-    if sys.platform == "darwin":
-        return Path.home() / "Library/Application Support/VoxLoom/models"
-    return (
-        Path(os.environ.get("XDG_DATA_HOME", str(Path.home() / ".local/share")))
-        / "voxloom/models"
+        base = Path(os.environ.get("LOCALAPPDATA", str(Path.home())))
+    elif sys.platform == "darwin":
+        base = Path.home() / "Library/Application Support"
+    else:
+        base = Path(os.environ.get("XDG_DATA_HOME", str(Path.home() / ".local/share")))
+    names = (
+        ("Syllamend", "VoxLoom")
+        if sys.platform in ("win32", "darwin")
+        else ("syllamend", "voxloom")
     )
+    current, previous = (base / name / "models" for name in names)
+    if previous.is_dir() and not current.is_dir():
+        return previous, current
+    return current, previous
+
+
+def writable_models() -> Path:
+    return model_roots()[0]
 
 
 def linked_limiter(data: np.ndarray, rate: int, ceiling_db: float = -1.0) -> np.ndarray:
@@ -218,7 +245,7 @@ def denoise(
         torch.set_num_threads(2)
         # DeepFilterNet's diagnostic logger invokes git even at ERROR level.
         # Disable that logger for standalone installs; worker exceptions still
-        # reach VoxLoom's own diagnostics and user-facing error handling.
+        # reach Syllamend's own diagnostics and user-facing error handling.
         model, state, _ = init_df(
             model_base_dir=str(directory), log_file=None, log_level="NONE"
         )

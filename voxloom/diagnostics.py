@@ -15,19 +15,21 @@ LOG.addHandler(logging.NullHandler())
 def configure_logging():
     if sys.platform == "win32":
         folder = (
-            Path(os.environ.get("LOCALAPPDATA", str(Path.home()))) / "VoxLoom" / "logs"
+            Path(os.environ.get("LOCALAPPDATA", str(Path.home())))
+            / "Syllamend"
+            / "logs"
         )
     elif sys.platform == "darwin":
-        folder = Path.home() / "Library/Logs/VoxLoom"
+        folder = Path.home() / "Library/Logs/Syllamend"
     else:
         folder = (
             Path(os.environ.get("XDG_STATE_HOME", str(Path.home() / ".local/state")))
-            / "voxloom/logs"
+            / "syllamend/logs"
         )
     try:
         folder.mkdir(parents=True, exist_ok=True)
         handler = RotatingFileHandler(
-            folder / "voxloom.log",
+            folder / "syllamend.log",
             maxBytes=1024 * 1024,
             backupCount=2,
             encoding="utf-8",
@@ -35,7 +37,7 @@ def configure_logging():
         handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(message)s"))
         LOG.addHandler(handler)
         LOG.setLevel(logging.INFO)
-        return folder / "voxloom.log"
+        return folder / "syllamend.log"
     except OSError:
         return None
 
@@ -60,7 +62,7 @@ def install_exception_handler(app, log_path):
             )
             if log_path:
                 text += tr("\n\nDiagnostic log: {v0}", v0=log_path)
-            QMessageBox.critical(app.activeWindow(), tr("VoxLoom · error"), text)
+            QMessageBox.critical(app.activeWindow(), tr("Syllamend · error"), text)
         finally:
             reporting = False
 

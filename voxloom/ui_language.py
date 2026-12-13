@@ -3,7 +3,22 @@
 from PyQt6 import QtCore as C
 from PyQt6 import QtWidgets as W
 
+from . import APP_NAME
 from .i18n import Message, language, render, set_language
+
+
+def application_settings():
+    """Copy previous desktop preferences once, keeping any new settings."""
+    settings = C.QSettings("MatSoftAI", APP_NAME)
+    if not settings.value("migration/voxloom", False, type=bool):
+        legacy = C.QSettings("MatSoftAI", "VoxLoom Studio")
+        legacy.setFallbacksEnabled(False)
+        for key in legacy.allKeys():
+            if not settings.contains(key):
+                settings.setValue(key, legacy.value(key))
+        settings.setValue("migration/voxloom", True)
+        settings.sync()
+    return settings
 
 
 def _translated(value):

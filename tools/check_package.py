@@ -30,7 +30,7 @@ def main():
             raise RuntimeError(
                 "Silent installer verification runs only in disposable GitHub Actions VMs"
             )
-        installer = ROOT / f"release-native/VoxLoom-Studio-{version}-windows-x64.exe"
+        installer = ROOT / f"release-native/Syllamend-{version}-windows-x64.exe"
         install = folder / "installed"
         subprocess.run(
             [
@@ -44,11 +44,11 @@ def main():
             check=True,
             timeout=600,
         )
-        executable = install / "VoxLoom.exe"
+        executable = install / "Syllamend.exe"
     elif sys.platform == "darwin":
         mount = folder / "mounted"
         mount.mkdir(exist_ok=True)
-        image = ROOT / f"release-native/VoxLoom-Studio-{version}-macos-arm64.dmg"
+        image = ROOT / f"release-native/Syllamend-{version}-macos-arm64.dmg"
         subprocess.run(
             [
                 "hdiutil",
@@ -62,11 +62,9 @@ def main():
             check=True,
             timeout=120,
         )
-        executable = mount / "VoxLoom.app/Contents/MacOS/VoxLoom"
+        executable = mount / "Syllamend.app/Contents/MacOS/Syllamend"
     else:
-        executable = (
-            ROOT / f"release-native/VoxLoom-Studio-{version}-linux-x86_64.AppImage"
-        )
+        executable = ROOT / f"release-native/Syllamend-{version}-linux-x86_64.AppImage"
         environment["APPIMAGE_EXTRACT_AND_RUN"] = "1"
     try:
         request = folder / "request.json"

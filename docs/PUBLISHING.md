@@ -1,7 +1,7 @@
 # Publish sources on GitHub
 
 
-Project repository: `suroviimustang-ai/VoxLoom-Studio`.
+Project repository: `suroviimustang-ai/Syllamend`.
 Only publish the reviewed source export to Git. The development workspace contains
 processing results, environments, models and builds; do not upload it wholesale
 or include the history of a parent repository.
@@ -14,7 +14,7 @@ or include the history of a parent repository.
    must not exist; the script deliberately preserves previous exports:
 
    ```text
-   python tools/export_public.py --destination public-export/VoxLoom-Studio-source
+   python tools/export_public.py --destination public-export/Syllamend-source
    ```
 
 3. Review `SOURCE_MANIFEST.json`, the directory contents and images. Publish only
@@ -34,7 +34,7 @@ with a general allowance for WAV files or personal transcripts.
 
 ## Create the repository
 
-Create a public `VoxLoom-Studio` repository in your GitHub account. The export already
+Create a public `Syllamend` repository in your GitHub account. The export already
 includes its license, README and `.gitignore`; for a Git upload, create an empty
 repository without template files.
 
@@ -50,8 +50,8 @@ git init -b main
 git add .
 git diff --cached --stat
 git status --short
-git commit -m "Publish VoxLoom Studio sources"
-git remote add origin https://github.com/suroviimustang-ai/VoxLoom-Studio.git
+git commit -m "Publish Syllamend sources"
+git remote add origin https://github.com/suroviimustang-ai/Syllamend.git
 git push -u origin main
 ```
 
