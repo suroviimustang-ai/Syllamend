@@ -8,7 +8,7 @@ import pefile
 
 parser = argparse.ArgumentParser()
 parser.add_argument("target", nargs="?", default="PyQt6/QtWidgets.pyd")
-parser.add_argument("--root", default="dist/VoxLoom/_internal")
+parser.add_argument("--root", default="dist/Syllamend/_internal")
 args = parser.parse_args()
 root = Path(args.root).resolve()
 locations = [root, root / "PyQt6/Qt6/bin", root / "PyQt6", Path("C:/Windows/System32")]

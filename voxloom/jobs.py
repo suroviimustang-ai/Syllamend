@@ -11,7 +11,7 @@ from PyQt6 import QtCore as C
 from .diagnostics import LOG
 from .i18n import language, tr
 
-PLAYBACK_ACTIONS = {"transcribe", "download_model", "intelligibility"}
+PLAYBACK_ACTIONS = {"transcribe", "download_model", "intelligibility", "voice_search"}
 
 
 class Job(C.QObject):

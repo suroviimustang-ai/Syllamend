@@ -1,6 +1,23 @@
 # Cleanup and transport
 
-The controls described here are available in VoxLoom 0.5.0.
+## Find a similar voice
+
+Choose track A or B and select a phrase with one clear voice (preferably 2–5 seconds).
+Open **Speech → Find similar voice**. On a compact installation, select **WeSpeaker
+ResNet34 → Download and install** in Models on first use, then run the search again.
+The [publisher's 26.5 MB ONNX model](https://huggingface.co/Wespeaker/wespeaker-voxceleb-resnet34)
+runs locally on CPU. The full offline build includes it.
+
+Syllamend scans speech outside the selection and lists up to 20 non-overlapping
+excerpts, strongest first. The similarity column is cosine similarity between
+voice embeddings. Scores of 0.45 or higher appear by default. Choose **Show
+lower-scoring excerpts** to audition weaker candidates if available. Changing the
+microphone or background can change the ranking. Double-click a row or choose
+**Play match**, compare with **Play reference**, and use **Select on timeline**
+to work with the excerpt. In all-channel mode each channel is searched separately
+and playback uses the microphone shown in the row.
+
+## Compare and export a cleaned track
 
 Open a recording, listen to the original (track A), choose a cleanup method and
 click Clean. Processing creates track B. Compare A and B at similar loudness,

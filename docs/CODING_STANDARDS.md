@@ -1,4 +1,4 @@
-# VoxLoom coding standards
+# Syllamend coding standards
 
 
 These rules apply to application-owned code, tests, analysis scripts and build tools.
@@ -22,7 +22,7 @@ reviewing provenance and licenses, rather than applying bulk formatting.
 - Configure the environment before importing native libraries. Deferred ASR
   imports after expensive DSP operations in two local utilities have targeted
   `noqa: E402` comments explaining why. PyInstaller-provided globals are allowed
-  in `VoxLoom.spec`.
+  in `Syllamend.spec`.
 - Keep network requests and heavy processing out of the GUI thread. Preserve
   cancellation and the immutable original track.
 

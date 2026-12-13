@@ -87,7 +87,7 @@ def main():
     ]
     license_texts = {name: (ROOT / name).read_text("utf-8") for name in license_paths}
     for name, model in actual["models"].items():
-        target = args.output / f"VoxLoom-Models-{name}-v1.zip"
+        target = args.output / f"Syllamend-Models-{name}-v1.zip"
         temporary = target.with_suffix(".partial")
         with zipfile.ZipFile(
             temporary, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=1

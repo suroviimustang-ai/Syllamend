@@ -1,6 +1,13 @@
 # Changelog
 
-## Unreleased
+## 0.9.0 — Syllamend
+
+- Rename VoxLoom Studio to Syllamend in the workspace, splash screen, installers,
+  application menus and help. Existing model packs, downloaded weights and
+  preferences carry forward on Windows, macOS and Linux.
+
+- Find similar voices from a selected phrase on the active track. Audition the
+  reference and ranked matches, then select a match for editing or transcription.
 
 - Build a filter sequence inside **Process → Processing chain…**. Start from the
   original or a previous result and choose audio, speech markers, or a timed

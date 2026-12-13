@@ -87,6 +87,10 @@ def execute(request_path: str) -> int:
                 output, note = normalize(data, rate, request["mode"], request["target"])
                 np.save(root / "output.npy", output, allow_pickle=False)
                 result = {"message": note}
+            elif action == "voice_search":
+                from .voice_search import search
+
+                result = search(data, rate, request["start"], request["end"])
             elif action == "intelligibility":
                 from .intelligibility import assess
 

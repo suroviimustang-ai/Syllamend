@@ -1,8 +1,9 @@
 # English recording: worked example and module gallery
 
-These are actual VoxLoom windows showing real worker results, captured on
+This archived gallery shows the project under its previous name, VoxLoom Studio.
+The images show real worker results captured on
 2026-11-30 from development source
-[`ab80510`](https://github.com/suroviimustang-ai/VoxLoom-Studio/commit/ab80510e542718bfcc2f863d83691b0cbd820966).
+[`ab80510`](https://github.com/suroviimustang-ai/Syllamend/commit/ab80510e542718bfcc2f863d83691b0cbd820966).
 The interface and examples are English. The latest source includes changes after
 the 0.5.0 release; this documentation update does not replace the released installers.
 Screenshots are rendered by the real Qt application at 1600 × 1000 logical pixels;

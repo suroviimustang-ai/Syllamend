@@ -1,6 +1,6 @@
 # Licensing and source distribution
 
-VoxLoom application code and original icons: **GPL-3.0-only**, copyright 2026
+Syllamend application code and original icons: **GPL-3.0-only**, copyright 2026
 MatSoftAI and VoxLoom contributors. The complete license is at the repository
 root. Commercial use is allowed subject to the license. There is no warranty.
 
@@ -18,6 +18,7 @@ time; those assets retain their own licenses.
 | Whisper / faster-whisper | MIT |
 | Vosk API | Apache-2.0; model licences are listed separately in the [upstream catalogue](https://alphacephei.com/vosk/models) |
 | Silero VAD | MIT |
+| WeSpeaker VoxCeleb ResNet34 | Apache-2.0 according to the [publisher's model card](https://huggingface.co/Wespeaker/wespeaker-voxceleb-resnet34) |
 | DeepFilterNet / DeepFilterLib | MIT / Apache-2.0; retain upstream notices |
 | RNNoise | BSD-3-Clause; pyrnnoise packaging is Apache-2.0 |
 | noisereduce | MIT |
@@ -33,7 +34,7 @@ records the tested environment. Other operating systems resolve their own native
 wheels using the documented requirements and installer script.
 
 The vendored FlexSED source is unmodified and keeps its original MIT notice.
-VoxLoom adapters are separate GPLv3 code. The application license does not replace
+Syllamend adapters are separate GPLv3 code. The application license does not replace
 licenses of models or dependencies. Installing a model does not imply any rights
 to redistribute its training data.
 

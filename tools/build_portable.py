@@ -30,7 +30,7 @@ def main():
             sys.executable,
             "-m",
             "PyInstaller",
-            "VoxLoom.spec",
+            "Syllamend.spec",
             "--noconfirm",
             "--distpath",
             "dist-native",
@@ -46,12 +46,12 @@ def main():
             env=dict(os.environ, VOXLOOM_BUNDLE_MODELS="0" if args.compact else "1"),
         )
     if sys.platform == "darwin":
-        target = ROOT / "dist-native/VoxLoom.app"
+        target = ROOT / "dist-native/Syllamend.app"
     else:
         target = (
             ROOT
-            / "dist-native/VoxLoom"
-            / ("VoxLoom.exe" if sys.platform == "win32" else "VoxLoom")
+            / "dist-native/Syllamend"
+            / ("Syllamend.exe" if sys.platform == "win32" else "Syllamend")
         )
     print(
         f"Native bundle: {target}\nKeep the entire bundle directory, not just its executable."

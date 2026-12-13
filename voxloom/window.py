@@ -10,7 +10,7 @@ from PyQt6 import QtCore as C
 from PyQt6 import QtGui as G
 from PyQt6 import QtWidgets as W
 
-from . import __version__
+from . import APP_NAME, __version__
 from .audio import bounds
 from .diagnostics import LOG
 from .files import write_text_atomic
@@ -118,7 +118,7 @@ class MainWindow(W.QMainWindow):
         for filename in ["segoeui.ttf", "seguisb.ttf", "consola.ttf", "seguisym.ttf"]:
             if (fonts / filename).is_file():
                 G.QFontDatabase.addApplicationFont(str(fonts / filename))
-        bind(self, "setWindowTitle", "VoxLoom Studio · MatSoftAI")
+        bind(self, "setWindowTitle", f"{APP_NAME} · MatSoftAI")
         # Density and panel arrangement follow logical pixels, including high DPI.
         self.setMinimumSize(320, 240)
         self.setStyleSheet(STYLE)
@@ -186,7 +186,7 @@ class MainWindow(W.QMainWindow):
         header = self.header_layout = W.QHBoxLayout()
         mark = W.QLabel()
         mark.setPixmap(
-            G.QPixmap(str(resource_root() / "assets/voxloom.png")).scaled(
+            G.QPixmap(str(resource_root() / "assets/syllamend.png")).scaled(
                 38,
                 38,
                 C.Qt.AspectRatioMode.KeepAspectRatio,
@@ -194,8 +194,8 @@ class MainWindow(W.QMainWindow):
             )
         )
         header.addWidget(mark)
-        header.addWidget(label("VoxLoom", "brand"))
-        self.tagline = label("STUDIO  /  SPEECH RESTORATION", "muted")
+        header.addWidget(label(APP_NAME, "brand"))
+        self.tagline = label(tr("Speech restoration"), "muted")
         header.addWidget(self.tagline)
         header.addStretch()
         self.ui_language = W.QComboBox()
@@ -522,6 +522,19 @@ class MainWindow(W.QMainWindow):
         speech_layout.addLayout(vad_fields)
         self.detect_button = self.button(tr("Find speech on track"), self.detect, True)
         speech_layout.addWidget(self.detect_button)
+        from .voice_search_ui import start_voice_search
+
+        self.voice_button = self.button(
+            tr("Find similar voice"), lambda: start_voice_search(self)
+        )
+        bind(
+            self.voice_button,
+            "setToolTip",
+            tr(
+                "Select one speaker's phrase, then search the active track for similar speech."
+            ),
+        )
+        speech_layout.addWidget(self.voice_button)
         speech_layout.addWidget(label(tr("02  SPEECH TO TEXT"), "section"))
         self.asr_backend = W.QComboBox()
         add_item(self.asr_backend, "Whisper", "whisper")
@@ -775,7 +788,7 @@ class MainWindow(W.QMainWindow):
             self.statusBar(),
             "showMessage",
             tr(
-                "VoxLoom Studio {v0} · Offline  •  MatSoftAI  |  Ctrl+wheel: zoom  •  Space: play/pause",
+                "Syllamend {v0} · Offline  •  MatSoftAI  |  Ctrl+wheel: zoom  •  Space: play/pause",
                 v0=__version__,
             ),
         )
@@ -992,6 +1005,7 @@ class MainWindow(W.QMainWindow):
         self.stop_button.setEnabled(self.playback_available())
         self.a_b.model().item(1).setEnabled(self.result is not None)
         self.noise_button.setEnabled(loaded and self.selection is not None and not busy)
+        self.voice_button.setEnabled(loaded and self.selection is not None and not busy)
         self.transcribe_button.setEnabled(
             loaded
             and (bool(count) if batch else self.selection is not None)
@@ -1019,7 +1033,7 @@ class MainWindow(W.QMainWindow):
     def error(self, text):
         text = text or tr("Processing error.")
         bind(self.message, "setText", str(text).splitlines()[0][:180])
-        W.QMessageBox.warning(self, "VoxLoom Studio", text)
+        W.QMessageBox.warning(self, APP_NAME, text)
 
     def open_file(self):
         if self.job:
@@ -2138,9 +2152,9 @@ class MainWindow(W.QMainWindow):
             return
         paths, _ = W.QFileDialog.getOpenFileNames(
             self,
-            tr("Select VoxLoom model packs from GitHub Releases"),
+            tr("Select Syllamend model packs from GitHub Releases"),
             "",
-            "VoxLoom model packs (*.zip)",
+            tr("Syllamend model packs (*.zip)"),
         )
         if not paths:
             return

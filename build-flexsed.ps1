@@ -12,12 +12,12 @@ try {
         if ($LASTEXITCODE -ne 0) {
             throw 'License collection failed'
         }
-        & $Python -m PyInstaller VoxLoom.spec --noconfirm --distpath dist-flexsed --workpath build-flexsed
+        & $Python -m PyInstaller Syllamend.spec --noconfirm --distpath dist-flexsed --workpath build-flexsed
         if ($LASTEXITCODE -ne 0) {
             throw 'Packaging failed'
         }
     }
-    & $Python tools/check_qt_imports.py --root dist-flexsed/VoxLoom/_internal
+    & $Python tools/check_qt_imports.py --root dist-flexsed/Syllamend/_internal
     if ($LASTEXITCODE -ne 0) {
         throw 'Qt DLL validation failed'
     }
@@ -29,7 +29,7 @@ try {
     $env:QT_QPA_PLATFORM = 'offscreen'
     $env:HF_HUB_OFFLINE = '1'
     $env:TRANSFORMERS_OFFLINE = '1'
-    $taskExecutable = Join-Path $PSScriptRoot 'dist-flexsed/VoxLoom/VoxLoom.exe'
+    $taskExecutable = Join-Path $PSScriptRoot 'dist-flexsed/Syllamend/Syllamend.exe'
     $taskSmoke = Start-Process -FilePath $taskExecutable -ArgumentList '--smoke-test', 'artifacts/speech_fixture.wav', 'artifacts/packaged-flexsed-smoke' -WorkingDirectory $PSScriptRoot -WindowStyle Hidden -Wait -PassThru
     if ($taskSmoke.ExitCode -ne 0) {
         throw 'Packaged smoke test failed'
@@ -42,12 +42,12 @@ try {
     if ($LASTEXITCODE -ne 0) {
         throw 'Packaged codecs and offline models failed'
     }
-    & 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe' packaging/VoxLoom-FlexSED.iss
+    & 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe' packaging/Syllamend-FlexSED.iss
     if ($LASTEXITCODE -ne 0) {
         throw 'Installer build failed'
     }
     $taskVersion = & $Python -c 'from voxloom import __version__; print(__version__)'
-    Get-FileHash -LiteralPath "release/VoxLoom-Studio-Setup-$taskVersion-Offline-win-x64.exe" -Algorithm SHA256 | Format-List
+    Get-FileHash -LiteralPath "release/Syllamend-Setup-$taskVersion-Offline-win-x64.exe" -Algorithm SHA256 | Format-List
 }
 finally {
     Pop-Location

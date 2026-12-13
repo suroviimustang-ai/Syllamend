@@ -9,7 +9,7 @@ from PyQt6 import QtCore as C
 from PyQt6 import QtGui as G
 from PyQt6 import QtWidgets as W
 
-from . import __version__
+from . import APP_NAME, __version__
 from .i18n import tr
 
 
@@ -55,20 +55,20 @@ class StartupSplash(W.QSplashScreen):
             painter.drawLine(
                 C.QPointF(x, 246 - amplitude), C.QPointF(x, 246 + amplitude)
             )
-        logo = G.QPixmap(str(assets_root() / "voxloom.png"))
+        logo = G.QPixmap(str(assets_root() / "syllamend.png"))
         painter.drawPixmap(C.QRectF(40, 52, 96, 96), logo, C.QRectF(logo.rect()))
         painter.setPen(G.QColor("#eff7ff"))
         font = G.QFont("Segoe UI")
         font.setPixelSize(49)
         font.setWeight(G.QFont.Weight.DemiBold)
         painter.setFont(font)
-        painter.drawText(C.QRectF(156, 45, 420, 72), "VoxLoom")
+        painter.drawText(C.QRectF(156, 45, 420, 72), APP_NAME)
         font.setPixelSize(14)
         font.setWeight(G.QFont.Weight.Normal)
-        font.setLetterSpacing(G.QFont.SpacingType.AbsoluteSpacing, 5)
+        font.setLetterSpacing(G.QFont.SpacingType.AbsoluteSpacing, 2)
         painter.setFont(font)
         painter.setPen(G.QColor("#75dfca"))
-        painter.drawText(C.QRectF(160, 115, 400, 30), "S T U D I O")
+        painter.drawText(C.QRectF(160, 115, 430, 30), tr("Speech restoration").upper())
         font.setLetterSpacing(G.QFont.SpacingType.AbsoluteSpacing, 0)
         font.setPixelSize(18)
         painter.setFont(font)

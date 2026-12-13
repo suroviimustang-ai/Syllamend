@@ -14,7 +14,7 @@ root = Path(__file__).resolve().parents[1]
 exe = (
     Path(sys.argv[1]).resolve()
     if len(sys.argv) > 1
-    else root / "dist/VoxLoom/VoxLoom.exe"
+    else root / "dist/Syllamend/Syllamend.exe"
 )
 destination = (
     root

@@ -2,9 +2,8 @@
 
 This is the supported catalog for the current source tree on Windows, macOS and
 Ubuntu. Open **Models** in the app for the same instructions, clickable links and
-installation status in English or Russian. Eleven components are included; six
-optional packs cover Whisper, DeepFilterNet3, FlexSED/CLAP and Russian query translation.
-Vosk's runtime is also included; its small English and Russian models can be installed from the same download table.
+installation status in English or Russian. Optional downloads cover speech recognition,
+cleanup, sound searches, intelligibility estimates and similar-voice searches.
 
 ## Download and activate a model
 
@@ -22,10 +21,11 @@ Vosk's runtime is also included; its small English and Russian models can be ins
 | Whisper Base / Small | [Systran's CTranslate2 conversions](https://huggingface.co/Systran), pinned revisions; not the original OpenAI PyTorch files |
 | Whisper Large v3 Turbo | [mobiuslabsgmbh's CTranslate2 conversion](https://huggingface.co/mobiuslabsgmbh/faster-whisper-large-v3-turbo), pinned revision |
 | DeepFilterNet3 | [Author's GitHub model archive](https://github.com/Rikorose/DeepFilterNet/tree/main/models), pinned commit |
-| FlexSED + CLAP | [Verified VoxLoom v1 pack](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.6.0/VoxLoom-Models-flexsed-v1.zip); includes app-specific text-encoder conversion. [Original FlexSED weights](https://huggingface.co/Higobeatz/FlexSED/tree/main/ckpts) |
-| OPUS-MT RU → EN | [Helsinki-NLP](https://huggingface.co/Helsinki-NLP/opus-mt-ru-en), pinned revision; local provenance metadata is supplied by VoxLoom |
+| FlexSED + CLAP | The automatic downloader pins the [original v0.6.0 archive](https://github.com/suroviimustang-ai/Syllamend/releases/download/v0.6.0/VoxLoom-Models-flexsed-v1.zip) with the converted text encoder. [Original FlexSED weights](https://huggingface.co/Higobeatz/FlexSED/tree/main/ckpts) |
+| OPUS-MT RU → EN | [Helsinki-NLP](https://huggingface.co/Helsinki-NLP/opus-mt-ru-en), pinned revision; local provenance metadata is supplied by Syllamend |
 | Vosk Small English / Russian | [Official Vosk server](https://alphacephei.com/vosk/models), verified per-file hashes |
 | SQUIM Objective | [TorchAudio model card](https://docs.pytorch.org/audio/2.8/generated/torchaudio.pipelines.SQUIM_OBJECTIVE.html) · [Official weights, 29.6 MB](https://download.pytorch.org/torchaudio/models/squim_objective_dns2020.pth) |
+| WeSpeaker ResNet34 | [Publisher's model card](https://huggingface.co/Wespeaker/wespeaker-voxceleb-resnet34) · [Pinned ONNX weights, 26.5 MB](https://huggingface.co/Wespeaker/wespeaker-voxceleb-resnet34/resolve/ff1ac5bca8ef11e90662b879aa923979e0bd277b/voxceleb_resnet34.onnx) |
 
 Exact download URLs, sizes and SHA-256 digests are committed in
 [`assets/model-downloads.json`](../assets/model-downloads.json). Updating the app
@@ -53,20 +53,21 @@ Recognition accuracy varies by language, model and recording quality.
 | [Spectral Gate](https://github.com/timsainb/noisereduce) | Included — nothing to download | Cleanup → Spectral Gate → Clean. Optionally select at least 0.1 s of noise, capture the profile, then select the speech to process. Enable Use noise profile. |
 | [RNNoise](https://github.com/xiph/rnnoise) | Included — nothing to download | Cleanup → RNNoise → Clean. Included native library and weights; no separate download. |
 | [Silero VAD](https://github.com/snakers4/silero-vad) | Included — nothing to download | Speech → Find speech on track. Click a colored region to listen or transcribe. VAD detects intervals; it does not clean audio. |
+| [WeSpeaker ResNet34](https://huggingface.co/Wespeaker/wespeaker-voxceleb-resnet34) | Models → WeSpeaker ResNet34 → Download and install | Select a phrase in A or B and choose Speech → Find similar voice. Double-click a result to listen. [Listening guide](CLEANUP_GUIDE.md#find-a-similar-voice) |
 | Hum · notch filter | Included — nothing to download | Cleanup → Hum · notch filter → choose fundamental, number of harmonics and optional low cut → Clean. |
 | [LUFS / Peak](https://github.com/csteinmetz1/pyloudnorm) | Included — nothing to download | Level → choose LUFS or Peak → set a target → Normalize. LUFS requires at least 0.4 s and supports up to 5 channels; Peak supports all 8. |
 | [Speech leveler / speech EQ / click repair / de-esser / pause expander / experimental de-clip](https://ffmpeg.org/ffmpeg-filters.html) | Six included effects — nothing to download | Cleanup → choose effect → Filter settings → Preview → Clean. See the [parameter and workflow guide](CLEANUP_GUIDE.md). |
-| [Whisper Base](https://huggingface.co/Systran/faster-whisper-base) | [Download ZIP](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.3.0/VoxLoom-Models-whisper-base-v1.zip) · 134 / 148 MB download / installed | Speech → base → choose the spoken language → select audio → Transcribe selection. A lighter model for quick drafts. |
-| [Whisper Small](https://huggingface.co/Systran/faster-whisper-small) | [Download ZIP](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.3.0/VoxLoom-Models-whisper-small-v1.zip) · 448 / 486 MB download / installed | Speech → small → choose the spoken language → select audio → Transcribe selection. The default transcription choice; its pack must be installed. |
-| [Whisper Large v3 Turbo](https://huggingface.co/mobiuslabsgmbh/faster-whisper-large-v3-turbo) | [Download ZIP](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.3.0/VoxLoom-Models-whisper-large-v3-turbo-v1.zip) · 1.50 / 1.62 GB download / installed | Speech → large-v3-turbo → choose the spoken language → select audio → Transcribe selection. Requires more memory than Base or Small. |
-| [DeepFilterNet3](https://github.com/Rikorose/DeepFilterNet) | [Download ZIP](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.3.0/VoxLoom-Models-DeepFilterNet3-v1.zip) · 8 / 9 MB download / installed | Cleanup → DeepFilterNet3 → Clean. Compare original A and processed B by listening. Uses 48 kHz internally; input sample rate and channel layout are preserved. |
-| [FlexSED + CLAP](https://huggingface.co/Higobeatz/FlexSED/tree/main/ckpts) | [Download ZIP](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.3.0/VoxLoom-Models-flexsed-v1.zip) · 862 / 937 MB download / installed | Events → enter descriptions separated by commas → Find events. English works directly; Russian needs the RU → EN query pack. Results are listening markers, not separated audio or transcripts. |
-| [OPUS-MT RU → EN queries](https://huggingface.co/Helsinki-NLP/opus-mt-ru-en) | [Download ZIP](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.5.0/VoxLoom-Models-query-ru-en-v1.zip) · approximately 294 / 311 MB download / installed | Models → Install pack → Events → enter Russian descriptions → review/edit English translations → Find events. Also install FlexSED. English descriptions bypass translation. |
+| [Whisper Base](https://huggingface.co/Systran/faster-whisper-base) | [Download ZIP](https://github.com/suroviimustang-ai/Syllamend/releases/download/v0.9.0/Syllamend-Models-whisper-base-v1.zip) · 134 / 148 MB download / installed | Speech → base → choose the spoken language → select audio → Transcribe selection. A lighter model for quick drafts. |
+| [Whisper Small](https://huggingface.co/Systran/faster-whisper-small) | [Download ZIP](https://github.com/suroviimustang-ai/Syllamend/releases/download/v0.9.0/Syllamend-Models-whisper-small-v1.zip) · 448 / 486 MB download / installed | Speech → small → choose the spoken language → select audio → Transcribe selection. The default transcription choice; its pack must be installed. |
+| [Whisper Large v3 Turbo](https://huggingface.co/mobiuslabsgmbh/faster-whisper-large-v3-turbo) | [Download ZIP](https://github.com/suroviimustang-ai/Syllamend/releases/download/v0.9.0/Syllamend-Models-whisper-large-v3-turbo-v1.zip) · 1.50 / 1.62 GB download / installed | Speech → large-v3-turbo → choose the spoken language → select audio → Transcribe selection. Requires more memory than Base or Small. |
+| [DeepFilterNet3](https://github.com/Rikorose/DeepFilterNet) | [Download ZIP](https://github.com/suroviimustang-ai/Syllamend/releases/download/v0.9.0/Syllamend-Models-DeepFilterNet3-v1.zip) · 8 / 9 MB download / installed | Cleanup → DeepFilterNet3 → Clean. Compare original A and processed B by listening. Uses 48 kHz internally; input sample rate and channel layout are preserved. |
+| [FlexSED + CLAP](https://huggingface.co/Higobeatz/FlexSED/tree/main/ckpts) | [Download ZIP](https://github.com/suroviimustang-ai/Syllamend/releases/download/v0.9.0/Syllamend-Models-flexsed-v1.zip) · 862 / 937 MB download / installed | Events → enter descriptions separated by commas → Find events. English works directly; Russian needs the RU → EN query pack. Results are listening markers, not separated audio or transcripts. |
+| [OPUS-MT RU → EN queries](https://huggingface.co/Helsinki-NLP/opus-mt-ru-en) | [Download ZIP](https://github.com/suroviimustang-ai/Syllamend/releases/download/v0.9.0/Syllamend-Models-query-ru-en-v1.zip) · approximately 294 / 311 MB download / installed | Models → Install pack → Events → enter Russian descriptions → review/edit English translations → Find events. Also install FlexSED. English descriptions bypass translation. |
 
 ## Speech intelligibility
 
 1. Open **Models**, select **SQUIM Objective** and click **Download and install**.
-   VoxLoom verifies the official weights. Assessment then works offline on CPU.
+   Syllamend verifies the official weights. Assessment then works offline on CPU.
 2. Open a recording. Select a phrase to assess that passage, or clear the
    selection to sample the recording. Pick **All channels**, **Left** or **Right**
    as needed.
@@ -82,7 +83,7 @@ Estimating the fraction of words a person understands requires a listening test.
 The model was trained on DNS 2020. Overlapping voices, whispering, severe
 distortion or unusual noise can make its estimates unreliable.
 
-VoxLoom runs Silero VAD independently on each track and channel. It takes up to six
+Syllamend runs Silero VAD independently on each track and channel. It takes up to six
 1–4 second excerpts spread across the detected speech regions on A. When A has no
 eligible regions it selects them on B. It scores the same intervals on each track
 at 16 kHz. A dash marks insufficient detected speech or an unusable estimate.
@@ -132,7 +133,7 @@ For a manually managed model or a language outside the download table:
    model, independently of the interface language. Whisper language controls are
    hidden while Vosk is selected.
 
-These are upstream ZIPs, **not VoxLoom model packs**: do not pass them to
+These are upstream ZIPs, **not Syllamend model packs**: do not pass them to
 **Models → Install pack**. The dedicated download buttons handle the two listed
 Vosk archives automatically. No account or GPU is required.
 The adapter converts only the recognition input to mono PCM16 at 16 kHz; the source
@@ -184,7 +185,7 @@ Use the release's `SHA256SUMS.txt` to verify downloaded ZIPs externally.
 
 Arbitrary `.pth`, `.pt`, `.onnx`, Hugging Face snapshots, source ZIPs and VST plugins
 cannot be imported as model packs. If a ZIP is rejected, download the exact linked
-VoxLoom pack again. Do not rename a weight file to ZIP or edit the trusted catalog
+Syllamend pack again. Do not rename a weight file to ZIP or edit the trusted catalog
 to bypass verification. See [storage paths and troubleshooting](DOWNLOADS.md).
 
 ## Building or preparing weights from source

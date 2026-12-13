@@ -1,7 +1,7 @@
 # Download and install
 
 
-This guide covers **VoxLoom 0.8.0**. A normal installation needs no separate Python,
+This guide covers **Syllamend 0.9.0**. A normal installation needs no separate Python,
 Git, Windows terminal, API keys or dedicated graphics card. The interface starts
 in English on Windows, macOS and Linux. Choose **Русский** in the top bar to
 switch immediately; the setting is saved. Transcription language is independent.
@@ -10,14 +10,14 @@ Documentation is provided in English.
 ## 1. Download the app for your system
 
 Use a direct link below. The same files are in **Assets** on the
-[0.8.0 release page](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/tag/v0.8.0).
+[0.9.0 release page](https://github.com/suroviimustang-ai/Syllamend/releases/tag/v0.9.0).
 The **Source code** archives and `.json` build reports are not needed for installation.
 
 | System | Download | Install or launch |
 | --- | --- | --- |
-| Windows 10/11 x64 | [Download EXE](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.8.0/VoxLoom-Studio-0.8.0-windows-x64.exe) | Open the EXE, finish the installer, then launch VoxLoom from Start |
-| Ubuntu 24.04 x64 | [Download AppImage](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.8.0/VoxLoom-Studio-0.8.0-linux-x86_64.AppImage) | Make the file executable, then launch it |
-| macOS 15+ Apple Silicon | [Download DMG](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.8.0/VoxLoom-Studio-0.8.0-macos-arm64.dmg) | Open the image, drag VoxLoom into Applications, then launch it from Applications |
+| Windows 10/11 x64 | [Download EXE](https://github.com/suroviimustang-ai/Syllamend/releases/download/v0.9.0/Syllamend-0.9.0-windows-x64.exe) | Open the EXE, finish the installer, then launch Syllamend from Start |
+| Ubuntu 24.04 x64 | [Download AppImage](https://github.com/suroviimustang-ai/Syllamend/releases/download/v0.9.0/Syllamend-0.9.0-linux-x86_64.AppImage) | Make the file executable, then launch it |
+| macOS 15+ Apple Silicon | [Download DMG](https://github.com/suroviimustang-ai/Syllamend/releases/download/v0.9.0/Syllamend-0.9.0-macos-arm64.dmg) | Open the image, drag Syllamend into Applications, then launch it from Applications |
 
 This binary release is a preview. Windows binaries are unsigned and the macOS
 app is not Developer ID signed or notarized. Consult the release reports for the
@@ -27,14 +27,14 @@ this dependency profile.
 On Linux:
 
 ```bash
-chmod +x VoxLoom-Studio-0.8.0-linux-x86_64.AppImage
-./VoxLoom-Studio-0.8.0-linux-x86_64.AppImage
+chmod +x Syllamend-0.9.0-linux-x86_64.AppImage
+./Syllamend-0.9.0-linux-x86_64.AppImage
 ```
 
 If the system has no FUSE support, the runtime also supports:
 
 ```bash
-APPIMAGE_EXTRACT_AND_RUN=1 ./VoxLoom-Studio-0.8.0-linux-x86_64.AppImage
+APPIMAGE_EXTRACT_AND_RUN=1 ./Syllamend-0.9.0-linux-x86_64.AppImage
 ```
 
 ## 2. Choose your models
@@ -52,6 +52,10 @@ install**. The 29.6 MB checkpoint comes from PyTorch. Open a recording and choos
 **Process → Speech intelligibility…** to estimate STOI. Run the command again
 after applying a filter to compare the same excerpts. [Model and interpretation](MODULES.md#speech-intelligibility)
 
+Syllamend also offers **Models → WeSpeaker ResNet34 → Download and
+install** for local similar-voice searches. Select a phrase and open **Speech →
+Find similar voice**. [Search and listening guide](CLEANUP_GUIDE.md#find-a-similar-voice)
+
 Open **Models**, choose a model and click **Download and install**. The app shows
 the source and installed size, downloads in the background, verifies SHA-256 hashes
 and activates the model automatically. The status bar shows download progress;
@@ -60,7 +64,7 @@ On servers without resume support the current file restarts safely.
 
 Whisper and OPUS-MT use pinned Hugging Face repositories; DeepFilterNet3 uses its
 author's GitHub archive; Vosk uses the publisher's server. FlexSED/CLAP uses a
-clearly labelled, verified VoxLoom pack containing the converted text encoder.
+clearly labelled, verified Syllamend pack containing the converted text encoder.
 See [sources and model details](MODULES.md). A network error does not silently
 switch to another source or replace an installed model.
 
@@ -73,12 +77,12 @@ three supported operating systems.
 
 | Download pack | Purpose | Download / installed size, approximately |
 | --- | --- | --- |
-| [Whisper Small](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.3.0/VoxLoom-Models-whisper-small-v1.zip) | Start here: speech to text | 448 / 486 MB |
-| [DeepFilterNet3](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.3.0/VoxLoom-Models-DeepFilterNet3-v1.zip) | Optional neural speech cleanup | 8 / 9 MB |
-| [Whisper Base](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.3.0/VoxLoom-Models-whisper-base-v1.zip) | A lighter transcription option | 134 / 148 MB |
-| [Whisper Large v3 Turbo](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.3.0/VoxLoom-Models-whisper-large-v3-turbo-v1.zip) | A larger transcription model | 1.50 / 1.62 GB |
-| [FlexSED + CLAP](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.3.0/VoxLoom-Models-flexsed-v1.zip) | Find sounds by description; optional for ordinary speech detection and transcription | 862 / 937 MB |
-| [OPUS-MT RU → EN queries](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.5.0/VoxLoom-Models-query-ru-en-v1.zip) | Translate Russian sound descriptions locally for FlexSED/CLAP | approximately 294 / 311 MB |
+| [Whisper Small](https://github.com/suroviimustang-ai/Syllamend/releases/download/v0.9.0/Syllamend-Models-whisper-small-v1.zip) | Start here: speech to text | 448 / 486 MB |
+| [DeepFilterNet3](https://github.com/suroviimustang-ai/Syllamend/releases/download/v0.9.0/Syllamend-Models-DeepFilterNet3-v1.zip) | Optional neural speech cleanup | 8 / 9 MB |
+| [Whisper Base](https://github.com/suroviimustang-ai/Syllamend/releases/download/v0.9.0/Syllamend-Models-whisper-base-v1.zip) | A lighter transcription option | 134 / 148 MB |
+| [Whisper Large v3 Turbo](https://github.com/suroviimustang-ai/Syllamend/releases/download/v0.9.0/Syllamend-Models-whisper-large-v3-turbo-v1.zip) | A larger transcription model | 1.50 / 1.62 GB |
+| [FlexSED + CLAP](https://github.com/suroviimustang-ai/Syllamend/releases/download/v0.9.0/Syllamend-Models-flexsed-v1.zip) | Find sounds by description; optional for ordinary speech detection and transcription | 862 / 937 MB |
+| [OPUS-MT RU → EN queries](https://github.com/suroviimustang-ai/Syllamend/releases/download/v0.9.0/Syllamend-Models-query-ru-en-v1.zip) | Translate Russian sound descriptions locally for FlexSED/CLAP | approximately 294 / 311 MB |
 
 For **every built-in and optional component**, including its upstream project,
 activation steps and limitations, see the [complete module catalog](MODULES.md).
@@ -88,7 +92,7 @@ download buttons, visible sources and a manual ZIP-import fallback.
 ## 3. Optional: import packs without internet
 
 1. Keep each ZIP intact; do not unpack it manually.
-2. Open **Models → Install pack…** in VoxLoom.
+2. Open **Models → Install pack…** in Syllamend.
 3. Select one or more packs. The app checks file names, sizes and SHA-256 hashes
    against its built-in catalog before activating a model.
 4. Wait for the installation status. For transcription, choose a model you installed
@@ -107,7 +111,7 @@ For other languages or a manually managed model, download the [English small mod
 or choose your spoken language from the [official model catalogue](https://alphacephei.com/vosk/models).
 Unzip it into a permanent folder, then choose **Speech → Vosk → Model folder…**
 and select the folder containing `am`, `conf` and `graph`. Vosk ZIPs are upstream
-models and must be extracted; **Models → Install pack** accepts VoxLoom packs only.
+models and must be extracted; **Models → Install pack** accepts Syllamend packs only.
 No restart is needed. The selected model determines Vosk's language.
 See [all Vosk setup details and limitations](MODULES.md#vosk).
 
@@ -138,7 +142,7 @@ to transcribe the processed audio.
 | Processing is slow or memory runs out | Start with a short selection; install Base and select `base` instead of a larger model |
 | Operating system blocks launch | This preview has no Windows signature or Apple notarization. See [Microsoft's guidance](https://support.microsoft.com/en-gb/windows/security/windows-security/app-browser-control-in-the-windows-security-app) or [Apple's guidance](https://support.apple.com/en-us/102445). This guide does not require disabling system protections |
 
-If you still need help, [open an issue](https://github.com/suroviimustang-ai/VoxLoom-Studio/issues)
+If you still need help, [open an issue](https://github.com/suroviimustang-ai/Syllamend/issues)
 with your OS and app versions, the selected model and the exact error message.
 A description is usually enough; do not attach private recordings or transcripts.
 
@@ -158,11 +162,15 @@ the downloaded ZIP, the new extracted model and any older revisions.
 
 Installed models are stored outside the application bundle:
 
-- Windows: `%LOCALAPPDATA%/VoxLoom/models`.
-- macOS: `~/Library/Application Support/VoxLoom/models`.
-- Linux: `${XDG_DATA_HOME:-~/.local/share}/voxloom/models`.
+- Windows: `%LOCALAPPDATA%/Syllamend/models`.
+- macOS: `~/Library/Application Support/Syllamend/models`.
+- Linux: `${XDG_DATA_HOME:-~/.local/share}/syllamend/models`.
 
-For a custom location, set `VOXLOOM_MODEL_HOME` to an absolute path before launch.
+When upgrading from VoxLoom Studio, Syllamend copies your saved preferences on
+first launch and finds previously installed models in their existing folder.
+Existing v1 model ZIPs can still be imported. For a custom location, set
+`SYLLAMEND_MODEL_HOME` to an absolute path before launch. The previous
+`VOXLOOM_MODEL_HOME` setting also works.
 Do not edit the `current.json` revision pointers manually. Older model packs may
 be rejected if a future app version changes its trusted catalog; use matching packs.
 
@@ -171,7 +179,7 @@ be rejected if a future app version changes its trusted catalog; use matching pa
 Each release includes `SHA256SUMS.txt` and build reports. For example, on Windows:
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\VoxLoom-Studio-0.8.0-windows-x64.exe
+Get-FileHash -Algorithm SHA256 .\Syllamend-0.9.0-windows-x64.exe
 ```
 
 Compare the result with the matching filename in `SHA256SUMS.txt`. On Linux use

@@ -419,6 +419,104 @@ def test_missing_intelligibility_model_opens_correct_download(
     dialog.deleteLater()
 
 
+def test_voice_search_uses_active_track_and_auditions_selected_channel(
+    stereo_window, monkeypatch
+):
+    from voxloom import voice_search_ui as ui
+
+    w = stereo_window
+    w.rate = 1000
+    w.result = w.source * 0.5
+    w.a_b.setCurrentIndex(w.a_b.findData("result"))
+    w.timeline.set_audio(w.source, w.result, w.rate)
+    w.select_range(0.1, 1.3)
+    w.transcript.setPlainText("Edited transcript")
+    w.run_job = Mock()
+    play = Mock()
+    monkeypatch.setattr(w.player, "play", play)
+    monkeypatch.setattr(ui, "ready", lambda _: True)
+    w.voice_button.click()
+    request, _, complete, data = w.run_job.call_args.args
+    assert request == {
+        "action": "voice_search",
+        "rate": 1000,
+        "start": 100,
+        "end": 1300,
+    }
+    np.testing.assert_array_equal(data, w.result)
+    complete(
+        {
+            "matches": [{"start": 2300, "end": 4100, "channel": 1, "score": 0.72}],
+            "reference_channel": 0,
+        },
+        None,
+    )
+    dialog = w.findChild(W.QDialog)
+    buttons = {b.text(): b for b in dialog.findChildren(W.QPushButton)}
+    for label, channel, start, end in (
+        ("Play reference", 0, 100, 1300),
+        ("Play match", 1, 2300, 4100),
+    ):
+        buttons[label].click()
+        samples, rate, a, b = play.call_args.args
+        np.testing.assert_array_equal(samples, w.result[:, channel : channel + 1])
+        assert (rate, a, b) == (1000, start, end)
+    assert (
+        w.selection == (0.1, 1.3) and w.transcript.toPlainText() == "Edited transcript"
+    )
+    buttons["Select on timeline"].click()
+    assert w.selection == (2.3, 4.1) and w.channel.currentData() == 2
+
+
+def test_voice_search_guides_first_download_and_requires_selection(
+    stereo_window, monkeypatch
+):
+    from voxloom import voice_search_ui as ui
+
+    w = stereo_window
+    assert not w.voice_button.isEnabled()
+    w.rate = 1000
+    w.select_range(0, 2)
+    monkeypatch.setattr(ui, "ready", lambda _: False)
+    manager = Mock()
+    monkeypatch.setattr(ui, "show_model_manager", manager)
+    w.ui_language.setCurrentIndex(w.ui_language.findData("ru"))
+    assert w.voice_button.text() == "Найти похожий голос"
+    w.menus.actions["voice_search"].trigger()
+    manager.assert_called_once_with(w, "wespeaker-resnet34")
+
+
+def test_voice_search_lower_scores_require_explicit_review(stereo_window, monkeypatch):
+    from voxloom.voice_search_ui import show_matches
+
+    w = stereo_window
+    play = Mock()
+    monkeypatch.setattr(w.player, "play", play)
+    row = {"start": 2100, "end": 4200, "channel": 1, "score": 0.31}
+    show_matches(
+        w,
+        w.source,
+        1,
+        0,
+        1000,
+        {"matches": [], "alternatives": [row], "reference_channel": 0},
+    )
+    dialog = w.findChild(W.QDialog)
+    table = dialog.findChild(W.QTableWidget)
+    more = dialog.findChild(W.QCheckBox)
+    buttons = {b.text(): b for b in dialog.findChildren(W.QPushButton)}
+    assert table.isRowHidden(0) and not buttons["Play match"].isEnabled()
+    assert buttons["Play reference"].isEnabled()
+    more.click()
+    assert not table.isRowHidden(0) and table.currentRow() == 0
+    buttons["Play match"].click()
+    np.testing.assert_array_equal(play.call_args.args[0], w.source[:, 1:2])
+    assert play.call_args.args[2:] == (2100, 4200)
+    more.click()
+    assert table.currentRow() == -1 and not buttons["Select on timeline"].isEnabled()
+    dialog.reject()
+
+
 def test_selected_channel_reaches_audio_jobs_and_noise_profile(stereo_window):
     window = stereo_window
     window.noise = window.source[:1000].copy()

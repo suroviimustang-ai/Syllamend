@@ -84,13 +84,14 @@ def main():
     sys.path.insert(0, str(ROOT))
     from voxloom.model_downloads import catalog, fetch
 
-    for filename, record in catalog()["squim-objective"]["files"].items():
-        fetch(
-            record["url"],
-            ROOT / "models/squim-objective" / filename,
-            limit=record["bytes"],
-            expected=record,
-        )
+    for model in ("squim-objective", "wespeaker-resnet34"):
+        for filename, record in catalog()[model]["files"].items():
+            fetch(
+                record["url"],
+                ROOT / "models" / model / filename,
+                limit=record["bytes"],
+                expected=record,
+            )
     print("Offline models ready. FlexSED: run tools/prepare_flexsed.py.", flush=True)
 
 

@@ -1,4 +1,4 @@
-"""Reproducible local -5 dB experiment using VoxLoom's production adapters."""
+"""Reproducible local -5 dB experiment using Syllamend's production adapters."""
 
 # Thread/offline settings must precede imports of native inference libraries.
 # ruff: noqa: E402
