@@ -43,7 +43,7 @@ def main():
             command,
             cwd=ROOT,
             check=True,
-            env=dict(os.environ, VOXLOOM_BUNDLE_MODELS="0" if args.compact else "1"),
+            env=dict(os.environ, SYLLAMEND_BUNDLE_MODELS="0" if args.compact else "1"),
         )
     if sys.platform == "darwin":
         target = ROOT / "dist-native/Syllamend.app"

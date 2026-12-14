@@ -4,8 +4,8 @@
 The Git source tree contains code and documentation. Ready-made apps and optional
 model packs are published separately in [GitHub Releases](https://github.com/suroviimustang-ai/Syllamend/releases).
 Build natively on each target OS: PyInstaller is not a cross-compiler.
-The full source-build commands below prepare all models; compact builds can skip
-both model-preparation scripts and use the section below.
+The full-build commands prepare the offline models, including both Vosk languages.
+For an app with on-demand model downloads, follow [Compact release packages](#compact-release-packages).
 
 | Platform | Profile | Status |
 | --- | --- | --- |
@@ -33,7 +33,7 @@ operations. Run all commands from the root of the downloaded or cloned project.
 
 ## Windows
 
-Version 0.7.0 includes the Vosk recognizer. Requirements select the official
+The application includes the Vosk recognizer. Requirements select the official
 `vosk==0.3.45` wheel on Windows/Linux and `vosk==0.3.42` Universal2 on macOS;
 0.3.45 has no macOS wheel on PyPI. Vosk models are separate extracted folders:
 see [model setup](MODULES.md#vosk).
@@ -52,7 +52,7 @@ In PowerShell:
 py -3.11 -m venv .venv311
 .venv311/Scripts/python tools/install_dependencies.py
 .venv311/Scripts/python tools/doctor.py
-.venv311/Scripts/python tools/prepare_models.py
+.venv311/Scripts/python tools/prepare_models.py --with-vosk
 .venv311/Scripts/python tools/prepare_flexsed.py
 .venv311/Scripts/python tools/prepare_query_translation.py
 .venv311/Scripts/python tools/doctor.py --models
@@ -83,7 +83,7 @@ python3.11 -m venv .venv311
 source .venv311/bin/activate
 python tools/install_dependencies.py
 python tools/doctor.py
-python tools/prepare_models.py
+python tools/prepare_models.py --with-vosk
 python tools/prepare_flexsed.py
 python tools/prepare_query_translation.py
 python tools/doctor.py --models
@@ -115,7 +115,7 @@ uv venv --python 3.11 --seed .venv311
 source .venv311/bin/activate
 python tools/install_dependencies.py
 python tools/doctor.py
-python tools/prepare_models.py
+python tools/prepare_models.py --with-vosk
 python tools/prepare_flexsed.py
 python tools/prepare_query_translation.py
 python tools/doctor.py --models
@@ -152,15 +152,17 @@ after model preparation; unset them before the initial downloads.
   Manually compiling Rust/C dependencies is a separate procedure; do not mix
   unrelated DLLs or dylibs.
 - **Out of memory:** choose Whisper base/small and a shorter selection.
-- **Missing weights:** rerun both preparation scripts. `model-sources.json` pins
-  Whisper revisions and checksums. Do not download arbitrary `.pth` files.
+- **Missing weights:** rerun the model preparation commands for your platform,
+  then run `python tools/doctor.py --models`. The Vosk preparation step verifies
+  the model files and repairs incomplete copies in the project's `models` directory.
 
 The Windows `requirements-lock.txt` is not a universal lock for macOS/Linux:
 it contains Windows packages and CPU-wheel suffixes. Use `install_dependencies.py`
 on other platforms and save your own `pip freeze` after successful validation.
 
-GitHub Actions includes Windows, macOS ARM64 and Ubuntu jobs. Check the repository's
-Actions page for current results; the first successful native run is linked above.
+GitHub Actions includes Windows, macOS ARM64 and Ubuntu jobs. See the latest
+[native platform checks](https://github.com/suroviimustang-ai/Syllamend/actions/workflows/ci.yml)
+and [release builds](https://github.com/suroviimustang-ai/Syllamend/actions/workflows/release.yml).
 The `Native platform checks` workflow does not download large weights. The separate
 release workflow installs all model packs and tests frozen inference with synthetic
 speech; it does not evaluate transcription accuracy on real recordings.

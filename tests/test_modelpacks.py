@@ -123,12 +123,12 @@ def test_pointer_failure_preserves_previous_model(tmp_path, monkeypatch):
 
 
 def test_path_override_and_pointer_do_not_escape(tmp_path, monkeypatch):
-    monkeypatch.setenv("VOXLOOM_MODEL_HOME", str(tmp_path))
+    monkeypatch.setenv("SYLLAMEND_MODEL_HOME", str(tmp_path))
     assert processing.writable_models() == tmp_path
     path = tmp_path / "whisper-base"
     path.mkdir()
     (path / "current.json").write_text('{"revision":"../../outside"}')
     assert modelpacks.installed_directory(tmp_path, "whisper-base") is None
-    monkeypatch.setenv("VOXLOOM_MODEL_HOME", "relative")
+    monkeypatch.setenv("SYLLAMEND_MODEL_HOME", "relative")
     with pytest.raises(ValueError, match="absolute"):
         processing.writable_models()

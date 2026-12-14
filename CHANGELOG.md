@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Include verified English and Russian Vosk models when following the full
+  source-build guide. The build checks both language folders before packaging.
+- Keep packaged model checks in the project's test directory when a developer
+  has set a personal model location.
+
 ## 0.9.0 — Syllamend
 
 - Rename VoxLoom Studio to Syllamend in the workspace, splash screen, installers,

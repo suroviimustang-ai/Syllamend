@@ -143,9 +143,9 @@ they are not promised to outperform Whisper on noisy recordings or proper names.
 
 Build dependencies include the Vosk runtime and the PyInstaller spec collects its
 native library. Managed models are discovered automatically; custom folders remain
-under user control. The
-0.7.0 release checks recognition in frozen applications and installed/mounted
-distributions on Windows, macOS and Ubuntu. See the release's validation reports.
+under user control. The release workflow checks Vosk recognition inside the Windows
+installer's installed app, the Linux AppImage and the mounted macOS disk image.
+[Native release checks](https://github.com/suroviimustang-ai/Syllamend/actions/workflows/release.yml)
 
 ## Listen, compare and export
 
@@ -194,9 +194,9 @@ Follow [the platform build guide](BUILDING.md) first. From the repository root,
 using its prepared Python environment:
 
 ```bash
-# All three Whisper models and DeepFilterNet3
-python tools/prepare_models.py
-# Or just one Whisper model plus DeepFilterNet3
+# All three Whisper models, DeepFilterNet3, SQUIM, WeSpeaker and both Vosk languages
+python tools/prepare_models.py --with-vosk
+# Choose one Whisper size for a smaller source installation
 python tools/prepare_models.py --whisper base
 python tools/prepare_models.py --whisper small
 python tools/prepare_models.py --whisper large-v3-turbo
@@ -208,9 +208,10 @@ python tools/doctor.py --models
 python tools/build_model_packs.py
 ```
 
-The three `--whisper` commands are alternatives, not mandatory extra steps after
-the all-model command. `doctor --models` and pack creation require all six packs'
-source models. Scripts pin revisions and verify weights; `prepare_flexsed.py`
+Use one of the `--whisper` commands for a partial setup. The full-build check
+(`doctor --models`) expects all ten models. The six optional ZIP packs use the
+three Whisper models, DeepFilterNet3, FlexSED and the query translator.
+Scripts pin revisions and verify weights. `prepare_flexsed.py`
 converts the CLAP text encoder to the layout expected by the adapter. Source runs
 read the `models` folder; compact installed applications use per-user storage.
 Model provenance is recorded in [model-sources.json](../model-sources.json),

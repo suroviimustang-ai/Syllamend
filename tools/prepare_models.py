@@ -1,4 +1,4 @@
-"""Prepare verified Whisper, DeepFilterNet and SQUIM weights for full builds."""
+"""Prepare verified speech model weights for packaging."""
 
 import argparse
 import hashlib
@@ -6,11 +6,46 @@ import json
 import os
 import shutil
 import sys
+import tempfile
 import urllib.request
 import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def prepare_vosk_models():
+    """Install verified Vosk files into the layout used by a full offline build."""
+    from voxloom.model_downloads import catalog, download_model
+
+    model_root = ROOT / "models"
+    cache = model_root / ".cache"
+    cache.mkdir(parents=True, exist_ok=True)
+    previous = os.environ.get("SYLLAMEND_MODEL_HOME")
+    with tempfile.TemporaryDirectory(dir=cache) as staging:
+        os.environ["SYLLAMEND_MODEL_HOME"] = staging
+        try:
+            for name, spec in catalog().items():
+                if spec.get("backend") != "vosk":
+                    continue
+                target = model_root / spec["bundled_folder"]
+                source = Path(download_model(name)["path"])
+                if source != target:
+                    if not source.is_relative_to(staging):
+                        raise ValueError(f"Unexpected build staging path: {source}")
+                    if not target.exists():
+                        source.replace(target)
+                    else:
+                        for filename in spec["files"]:
+                            path = target / filename
+                            path.parent.mkdir(parents=True, exist_ok=True)
+                            (source / filename).replace(path)
+                print(f"{spec['name']}: verified", flush=True)
+        finally:
+            if previous is None:
+                os.environ.pop("SYLLAMEND_MODEL_HOME", None)
+            else:
+                os.environ["SYLLAMEND_MODEL_HOME"] = previous
 
 
 def main():
@@ -19,6 +54,9 @@ def main():
         "--whisper", default="all", choices=["all", "base", "small", "large-v3-turbo"]
     )
     parser.add_argument("--deepfilter-cache", type=Path)
+    parser.add_argument(
+        "--with-vosk", action="store_true", help="Include both bundled Vosk languages"
+    )
     args = parser.parse_args()
     os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
     os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")
@@ -92,7 +130,9 @@ def main():
                 limit=record["bytes"],
                 expected=record,
             )
-    print("Offline models ready. FlexSED: run tools/prepare_flexsed.py.", flush=True)
+    if args.with_vosk:
+        prepare_vosk_models()
+    print("Model preparation complete.", flush=True)
 
 
 if __name__ == "__main__":

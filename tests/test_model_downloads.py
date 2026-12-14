@@ -10,6 +10,7 @@ from unittest.mock import Mock
 import pytest
 from PyQt6.QtCore import QLockFile
 
+from tools import prepare_models
 from voxloom import model_downloads as downloads
 from voxloom import modelpacks, processing
 
@@ -27,9 +28,49 @@ class Response(io.BytesIO):
         self.headers = headers or {"Content-Length": str(len(data))}
 
 
+def test_full_build_prepares_and_repairs_vosk_only_in_project(
+    tmp_path_factory, monkeypatch
+):
+    tmp_path = tmp_path_factory.mktemp("vosk")
+    project = tmp_path / "source"
+    personal = tmp_path / "personal models"
+    monkeypatch.setattr(prepare_models, "ROOT", project)
+    monkeypatch.setattr(processing, "resource_root", lambda: project)
+    monkeypatch.setenv("SYLLAMEND_MODEL_HOME", str(personal))
+    payload = b"sample acoustic model"
+    archive = io.BytesIO()
+    with zipfile.ZipFile(archive, "w") as out:
+        out.writestr("official/am/final.mdl", payload)
+    spec = {
+        "kind": "archive",
+        "backend": "vosk",
+        "name": "Test Vosk",
+        "bundled_folder": "vosk-test",
+        "url": "https://example.test/model.zip",
+        "prefix": "official/",
+        "max_bytes": len(archive.getvalue()),
+        "files": {"am/final.mdl": info(payload)},
+    }
+    monkeypatch.setattr(downloads, "catalog", lambda: {"test-vosk": spec})
+    opener = Mock(side_effect=lambda *_a, **_kw: Response(archive.getvalue()))
+    monkeypatch.setattr(downloads.urllib.request, "urlopen", opener)
+
+    prepare_models.prepare_vosk_models()
+    target = project / "models/vosk-test/am/final.mdl"
+    assert target.read_bytes() == payload
+    prepare_models.prepare_vosk_models()
+    assert opener.call_count == 1
+    target.write_bytes(b"partial")
+    prepare_models.prepare_vosk_models()
+    assert target.read_bytes() == payload
+    assert opener.call_count == 2
+    assert processing.writable_models() == personal
+    assert not personal.exists()
+
+
 @pytest.fixture
 def sandbox(tmp_path, monkeypatch):
-    monkeypatch.setenv("VOXLOOM_MODEL_HOME", str(tmp_path / "models"))
+    monkeypatch.setenv("SYLLAMEND_MODEL_HOME", str(tmp_path / "models"))
     monkeypatch.setattr(downloads.time, "sleep", lambda _: None)
     monkeypatch.setattr(
         downloads,
@@ -254,7 +295,7 @@ def test_incomplete_saved_vosk_falls_back_to_managed_model(tmp_path, monkeypatch
 
 def test_managed_vosk_found_on_next_start(tmp_path, monkeypatch):
     root = tmp_path / "models"
-    monkeypatch.setenv("VOXLOOM_MODEL_HOME", str(root))
+    monkeypatch.setenv("SYLLAMEND_MODEL_HOME", str(root))
     revision = "revision-" + "a" * 32
     model = root / "vosk-en" / revision
     (model / "am").mkdir(parents=True)

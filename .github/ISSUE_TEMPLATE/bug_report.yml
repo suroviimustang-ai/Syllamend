@@ -5,7 +5,7 @@ body:
     id: version
     attributes:
       label: Syllamend version, operating system and architecture
-      description: For example, Syllamend 0.2.2 on Windows 11 x64, macOS 15 ARM64 or Ubuntu 24.04 x64.
+      description: Copy the version from the About dialog. Include your operating system version and CPU architecture.
     validations:
       required: true
   - type: textarea

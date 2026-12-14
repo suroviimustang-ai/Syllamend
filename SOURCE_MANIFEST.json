@@ -11,8 +11,8 @@
   },
   {
     "path": ".github/ISSUE_TEMPLATE/bug_report.yml",
-    "bytes": 758,
-    "sha256": "6905643ccd0bde5568735a84eb7cc9159a96b6873ae141d874f83a2813626add"
+    "bytes": 774,
+    "sha256": "68f207bddce99e3c773fe0960fd93eaab2779d5782063f442eadebcd115c69df"
   },
   {
     "path": ".github/pull_request_template.md",
@@ -411,8 +411,8 @@
   },
   {
     "path": "CHANGELOG.md",
-    "bytes": 9760,
-    "sha256": "481ef1e16896cf58b2108edfe7a0fd3e162e96cdc7fd2ff0e316933e3bfca763"
+    "bytes": 10052,
+    "sha256": "daf03a76725c1fa06a95afe75bd760775d33b3e9a73e473dec047e8f42590128"
   },
   {
     "path": "CONTRIBUTING.md",
@@ -426,8 +426,8 @@
   },
   {
     "path": "docs/BUILDING.md",
-    "bytes": 10231,
-    "sha256": "823669c4b2e8b954b456f88c5f12967468c2a72f5f047eff17cd142452530671"
+    "bytes": 10516,
+    "sha256": "4fa8124e52142d1eab0208ab649e59f0ba4e8b5c9124927496895414f13488e2"
   },
   {
     "path": "docs/CLEANUP_GUIDE.md",
@@ -456,13 +456,13 @@
   },
   {
     "path": "docs/MODULES.md",
-    "bytes": 18559,
-    "sha256": "d59a7218645b9845b0fc813e8c3ec831f4201624eb51c1ee8af4d56e0e41fd58"
+    "bytes": 18756,
+    "sha256": "07cf71e9080682cea40db552a10fe2b54fcae3c40b847dfdbf4d1dd5e3ca6f02"
   },
   {
     "path": "docs/PUBLISHING.md",
-    "bytes": 4004,
-    "sha256": "0a93c2c86547b0a484325897d6a9a82e2ea84dd0bb4e12ad538615629b752a02"
+    "bytes": 3996,
+    "sha256": "4cbc4ab922510ad685d16e7f16b147d87c8a90c019c7beff502156dfa4b477e8"
   },
   {
     "path": "docs/RELEASE_NOTES.md",
@@ -1111,8 +1111,8 @@
   },
   {
     "path": "README.md",
-    "bytes": 12950,
-    "sha256": "9e71f38402e46d333a537ee9fe38447aefda2e55f81043f819c3069a44e50754"
+    "bytes": 12962,
+    "sha256": "0ae460fa0d118f6cb29765ff9d1a340f5eed9f0b14d9bdc07d829fc58a0aa844"
   },
   {
     "path": "requirements-dev.txt",
@@ -1151,8 +1151,8 @@
   },
   {
     "path": "Syllamend.spec",
-    "bytes": 7420,
-    "sha256": "35e92725ce9f3582216026d28b01a1c54d1d15ea03c1ce16be4a613a0445cd48"
+    "bytes": 7861,
+    "sha256": "fc56b03870a9cf7218563ea285babc6769d4d975605515b197236080a93dc43a"
   },
   {
     "path": "tests/conftest.py",
@@ -1206,13 +1206,13 @@
   },
   {
     "path": "tests/test_model_downloads.py",
-    "bytes": 10101,
-    "sha256": "5295a92e255dcb2372c70e00f502ac1352b2a43b855a689170069676c20e586f"
+    "bytes": 11713,
+    "sha256": "02dc495a32fb5068c1c3ac90b8db16b2e1740a64c050d15f8defbc6cb2f33f0a"
   },
   {
     "path": "tests/test_modelpacks.py",
-    "bytes": 4978,
-    "sha256": "888002f4080748e74b8e196843ee291ab5b167e7e198bdf6c1190d2fef500f1c"
+    "bytes": 4982,
+    "sha256": "1d8ae4899f03b54c2de3c367042b8eca05f38d2fcbf7968ab98d8bca9a17f395"
   },
   {
     "path": "tests/test_offline_models.py",
@@ -1231,8 +1231,8 @@
   },
   {
     "path": "tests/test_rebrand.py",
-    "bytes": 2109,
-    "sha256": "f1249728bf6e4b947ea24323a3a2e6c957c5f3ec48fcd9997f986fc7c4ea3be6"
+    "bytes": 2160,
+    "sha256": "f1f954e8f1774ec7b076ea8f2e62ef5fe4d719342d818a9dd3bca961148b1457"
   },
   {
     "path": "tests/test_recipe_chain.py",
@@ -1286,13 +1286,13 @@
   },
   {
     "path": "tools/build_portable.py",
-    "bytes": 1688,
-    "sha256": "56ed4e0bdf474228f7a27b4ab9c5a4d2af0f4cfb2a39bd7cf0f8920a871f5678"
+    "bytes": 1690,
+    "sha256": "6a20df11fbde0c86b3b6752f20b9bd8cef09b1f0ebf1b4e913a6c086aa697f90"
   },
   {
     "path": "tools/check_package.py",
-    "bytes": 5486,
-    "sha256": "a5be23e81907f88df2629a9ed10d24b0b36d9c9014157c1357edfb6630b107b9"
+    "bytes": 5488,
+    "sha256": "a1e53a576ca71e516fbbe0661b3180ef003e725c37aa92ea6b0574adc7d4ce0b"
   },
   {
     "path": "tools/check_powershell.ps1",
@@ -1326,8 +1326,8 @@
   },
   {
     "path": "tools/doctor.py",
-    "bytes": 3349,
-    "sha256": "ed83ea598d575dd6c50d324f8c3603228bb124705be01b01b7d9dff9540060e0"
+    "bytes": 3891,
+    "sha256": "c23c2599329c0dac3fe971a3ce431cabaa57d2e3f31752daa2ec8b5ae1ed3798"
   },
   {
     "path": "tools/export_public.py",
@@ -1361,8 +1361,8 @@
   },
   {
     "path": "tools/prepare_models.py",
-    "bytes": 3706,
-    "sha256": "845d4c1afc4aa7ad5770eda5dfbe853a2c2860a997a57282764bc7c65d149722"
+    "bytes": 5354,
+    "sha256": "affae2eea3b70d36d91fbb7dcc6eac06b9c4d302fd68fae067282ee53ed4d032"
   },
   {
     "path": "tools/prepare_query_translation.py",
@@ -1401,8 +1401,8 @@
   },
   {
     "path": "tools/verify_native_bundle.py",
-    "bytes": 3464,
-    "sha256": "dab739d8d4e636be58e2f3dd68c9c77040607c22c990c015cae85c58149753f0"
+    "bytes": 3466,
+    "sha256": "bc57063ca8b39b71823137c4bc5be2cf42e88aabc9935784622e71c8cd5efbf8"
   },
   {
     "path": "tools/verify_release.py",

@@ -22,7 +22,7 @@ def main():
         os.environ,
         HF_HUB_OFFLINE="1",
         TRANSFORMERS_OFFLINE="1",
-        VOXLOOM_MODEL_HOME=str(ROOT / "artifacts/installed-models"),
+        SYLLAMEND_MODEL_HOME=str(ROOT / "artifacts/installed-models"),
         QT_QPA_PLATFORM="offscreen",
     )
     if sys.platform == "win32":

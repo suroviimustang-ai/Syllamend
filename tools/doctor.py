@@ -50,6 +50,7 @@ def main():
     if args.models:
         sys.path.insert(0, str(ROOT))
         from voxloom.events import available
+        from voxloom.model_downloads import catalog, matches
         from voxloom.processing import WHISPER_MODELS, model_directory, whisper_ready
         from voxloom.query_translation import available as translator_available
 
@@ -68,6 +69,19 @@ def main():
                 ).is_file(),
             ),
         ]
+        for name, spec in catalog().items():
+            if spec["kind"] == "pack":
+                continue
+            directory = ROOT / "models" / spec.get("bundled_folder", name)
+            reports.append(
+                dict(
+                    component=spec["name"],
+                    ok=all(
+                        matches(directory / file, info)
+                        for file, info in spec["files"].items()
+                    ),
+                )
+            )
     output = ROOT / "artifacts"
     output.mkdir(exist_ok=True)
     report = dict(

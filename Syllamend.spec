@@ -1,3 +1,4 @@
+import json
 import os
 import runpy
 import sys
@@ -11,13 +12,27 @@ root = Path(SPECPATH).resolve()
 app_version = tomllib.loads((root / "pyproject.toml").read_text("utf-8"))["project"][
     "version"
 ]
-bundle_models = os.environ.get("VOXLOOM_BUNDLE_MODELS", "1") != "0"
+bundle_models = (
+    os.environ.get(
+        "SYLLAMEND_BUNDLE_MODELS", os.environ.get("VOXLOOM_BUNDLE_MODELS", "1")
+    )
+    != "0"
+)
 required_assets = [
     root / "assets/syllamend.ico",
     root / "assets/model-catalog.json",
     root / "assets/model-downloads.json",
 ]
 if bundle_models:
+    model_catalog = json.loads(
+        (root / "assets/model-downloads.json").read_text("utf-8")
+    )
+    for spec in model_catalog["models"].values():
+        if spec.get("backend") == "vosk":
+            required_assets.extend(
+                root / "models" / spec["bundled_folder"] / filename
+                for filename in spec["files"]
+            )
     required_assets += [
         root / "models/DeepFilterNet3/config.ini",
         root / "models/squim-objective/squim_objective_dns2020.pth",

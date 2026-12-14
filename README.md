@@ -151,7 +151,7 @@ directory. For macOS and Ubuntu, follow the [native build guide](docs/BUILDING.m
 py -3.11 -m venv .venv311
 .venv311/Scripts/python tools/install_dependencies.py
 .venv311/Scripts/python tools/doctor.py
-.venv311/Scripts/python tools/prepare_models.py
+.venv311/Scripts/python tools/prepare_models.py --with-vosk
 .venv311/Scripts/python tools/prepare_flexsed.py
 .venv311/Scripts/python tools/prepare_query_translation.py
 ./run.ps1

@@ -42,5 +42,6 @@ def test_new_and_existing_model_folders_remain_discoverable(tmp_path, monkeypatc
     assert processing.writable_models() == current
     assert model_downloads.model_path("vosk-en") == legacy_model
     monkeypatch.setenv("VOXLOOM_MODEL_HOME", str(previous))
+    assert processing.model_roots() == (previous,)
     monkeypatch.setenv("SYLLAMEND_MODEL_HOME", str(current))
     assert processing.model_roots() == (current,)

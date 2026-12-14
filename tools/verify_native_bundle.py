@@ -27,7 +27,7 @@ def main():
     models = ROOT / "artifacts/installed-models"
     environment = dict(
         os.environ,
-        VOXLOOM_MODEL_HOME=str(models),
+        SYLLAMEND_MODEL_HOME=str(models),
         HF_HUB_OFFLINE="1",
         TRANSFORMERS_OFFLINE="1",
         QT_QPA_PLATFORM="offscreen",
