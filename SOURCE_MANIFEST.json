@@ -6,8 +6,8 @@
   },
   {
     "path": ".gitattributes",
-    "bytes": 183,
-    "sha256": "af7846662379dbab8c215e63f9a586a3e86af8910ed0810b38c5b03081116dc2"
+    "bytes": 289,
+    "sha256": "b83124b3ebb44d11da9011b9ece2716e2ed9aedfc139e3a41840aa606105b956"
   },
   {
     "path": ".github/ISSUE_TEMPLATE/bug_report.yml",
@@ -18,6 +18,11 @@
     "path": ".github/pull_request_template.md",
     "bytes": 284,
     "sha256": "4bd37bc8527e0d9a073cedffcd4273245f2bb8106773440c66221b0c9f75bc0c"
+  },
+  {
+    "path": ".github/workflows/avalonia-preview.yml",
+    "bytes": 4474,
+    "sha256": "1f10ed242857a288ff05dd078e6506d02ef4a1d4bbbaf5691e45a09a8ff4e8b5"
   },
   {
     "path": ".github/workflows/ci.yml",
@@ -33,6 +38,46 @@
     "path": ".gitignore",
     "bytes": 354,
     "sha256": "bb087ed81e452bb4033c5ab9e00c3743d5e3d049ea26184a46547879bb98239d"
+  },
+  {
+    "path": "CHANGELOG.md",
+    "bytes": 10052,
+    "sha256": "daf03a76725c1fa06a95afe75bd760775d33b3e9a73e473dec047e8f42590128"
+  },
+  {
+    "path": "CONTRIBUTING.md",
+    "bytes": 1031,
+    "sha256": "cb317cc0bc3c6324be2917f5233584992711fcd0b44b0ad636ac1c86e7a3b168"
+  },
+  {
+    "path": "LICENSE",
+    "bytes": 35147,
+    "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+  },
+  {
+    "path": "PSScriptAnalyzerSettings.psd1",
+    "bytes": 945,
+    "sha256": "794a1e091b72f5570cb7520c2a51c12bdbf8cf1dd5a30654bf63166c29a47928"
+  },
+  {
+    "path": "README.md",
+    "bytes": 13408,
+    "sha256": "77af593c15dad3bb8b85eb4ad06fded4367a9751be46d86d29ecad864da6846a"
+  },
+  {
+    "path": "SECURITY.md",
+    "bytes": 1021,
+    "sha256": "27b225554d8cf95694c8d3b2b887c85599faecb502e31140f790be2d9b89e9bd"
+  },
+  {
+    "path": "Syllamend.spec",
+    "bytes": 7861,
+    "sha256": "fc56b03870a9cf7218563ea285babc6769d4d975605515b197236080a93dc43a"
+  },
+  {
+    "path": "THIRD_PARTY_NOTICES.md",
+    "bytes": 5120,
+    "sha256": "2479198dda4657ed340ef29c3cb1368d078e1ae575c6a9fdb4c3dbd382382b6c"
   },
   {
     "path": "assets/benchmarks/strong-noise/audio/00-clean.wav",
@@ -400,6 +445,381 @@
     "sha256": "7ae6f20b016c5e4acfa8b59da23f1a68700e617cbe71304b4eadc5e038fcced7"
   },
   {
+    "path": "avalonia/.gitignore",
+    "bytes": 400,
+    "sha256": "21e101bf534754ecc69458fc94b5f78e8172675f2e825c850497cd6f79a3cc31"
+  },
+  {
+    "path": "avalonia/CHANGELOG.md",
+    "bytes": 4036,
+    "sha256": "020d945ee2e4ad8e9518998d71e62ac69f715250f925d51c422d2d420aaa8220"
+  },
+  {
+    "path": "avalonia/PORTING.md",
+    "bytes": 5500,
+    "sha256": "68bfc18e11509c5268066fcccba54ecd79d54c85eaca9fe0ab852d271812c37d"
+  },
+  {
+    "path": "avalonia/README.md",
+    "bytes": 20468,
+    "sha256": "04f3bdfdd88462e965452d12cdf59c3cc41070f8920d27abc3ea0a247a344e46"
+  },
+  {
+    "path": "avalonia/build.ps1",
+    "bytes": 619,
+    "sha256": "18f996a75d20298c70a8e1c998101719b508c0824ac6f90a1ffb79ccec720906"
+  },
+  {
+    "path": "avalonia/demo/Stereo test.wav",
+    "bytes": 1709018,
+    "sha256": "833fa162cd03c4b5781dbcc284c666e08e0b11c1fe3891cad00c719572cb17ae"
+  },
+  {
+    "path": "avalonia/demo/Voice in noise.wav",
+    "bytes": 854532,
+    "sha256": "b2efeb8a37f1461ecad74fe743aa0d4ab14b1a00ce08a2c2cbcecc0bc3e28fdf"
+  },
+  {
+    "path": "avalonia/demo/deepfilter.npy",
+    "bytes": 1139444,
+    "sha256": "76fc5eedf4e0038cd990693d97acda9267f976a02c9d659c36262fd3c2095ec0"
+  },
+  {
+    "path": "avalonia/demo/source.npy",
+    "bytes": 1139444,
+    "sha256": "fae084ea4a2e60f151ae5f463d1e76444b39177d8bb8fbdb1b3f2d99993fcda4"
+  },
+  {
+    "path": "avalonia/demo/transcript.json",
+    "bytes": 1016,
+    "sha256": "66e62c88f9385dbd4bcea76226ae8b1fced9e69983d41f38e2f081aacc0912fc"
+  },
+  {
+    "path": "avalonia/packaging/windows/Syllamend-Avalonia.iss",
+    "bytes": 2687,
+    "sha256": "198d6c353beac2861e5576b7b7d84fc2a9f425d0f772ed119746ad643849ac00"
+  },
+  {
+    "path": "avalonia/packaging/windows/build-engine.ps1",
+    "bytes": 1092,
+    "sha256": "80c516679baf0ccd889062e87d16854f1d62184e399b7eb682453b1131196477"
+  },
+  {
+    "path": "avalonia/packaging/windows/build-offline.ps1",
+    "bytes": 7851,
+    "sha256": "2ad030c4f3aeb4e5f4607cebda46c70f93bc1f373fd792f69231185b1bce3500"
+  },
+  {
+    "path": "avalonia/packaging/windows/collect-desktop-notices.ps1",
+    "bytes": 4801,
+    "sha256": "381eb06fffaf06f4f5f129b7b20e91dec42bd072e21218572d00cf1b2cb44802"
+  },
+  {
+    "path": "avalonia/packaging/windows/engine.py",
+    "bytes": 762,
+    "sha256": "225d909c121870ef7fa51749ba6c14f540ee3a9f879517ab399b38ed5abb5a66"
+  },
+  {
+    "path": "avalonia/packaging/windows/engine.spec",
+    "bytes": 3702,
+    "sha256": "6558b13fe9fdc93d4b09e4e5a179973adaea13ebb939b75de09c9f6ff1b578e6"
+  },
+  {
+    "path": "avalonia/screenshots/chain-empty-en.png",
+    "bytes": 133900,
+    "sha256": "958dcaa7c159f486b9b84c24d0023026229714837703b294b75cac0c14e8471a"
+  },
+  {
+    "path": "avalonia/screenshots/startup-en.png",
+    "bytes": 77263,
+    "sha256": "3c9ca2000a16abcdf1c21b7ababb50cbd6933d19f789e37bb04b741af18a737a"
+  },
+  {
+    "path": "avalonia/screenshots/wave-en.png",
+    "bytes": 171306,
+    "sha256": "faf0dae726c3aad0d456661ab3d679d80f0523986c05d08c3b9eeb99a70234e7"
+  },
+  {
+    "path": "avalonia/src/Audio.cs",
+    "bytes": 5289,
+    "sha256": "59bcc95364ee5e966182d0a0146acf58ee4ba1008b3d14c7aa88103e923b389f"
+  },
+  {
+    "path": "avalonia/src/ChainChecks.cs",
+    "bytes": 11044,
+    "sha256": "cd71a6c797e88168e1eccbff7032a528692355949aec2a0f7e5e1ed569af3c7b"
+  },
+  {
+    "path": "avalonia/src/Checks.cs",
+    "bytes": 5940,
+    "sha256": "3d1663a9d5740bdd4a7e0986507c1ab4fb50c60202e5783a6728ae1d3236c08f"
+  },
+  {
+    "path": "avalonia/src/Engine.Tools.cs",
+    "bytes": 3896,
+    "sha256": "710327d796f9d1b5613e3e5c2e6719f589033575c67bd201401bdca0b8f50348"
+  },
+  {
+    "path": "avalonia/src/Engine.cs",
+    "bytes": 12684,
+    "sha256": "5baca5c4a55e30b1fe36b9babac9a84d02f242209ebe6f2806f518a5802408ff"
+  },
+  {
+    "path": "avalonia/src/Filters.cs",
+    "bytes": 16667,
+    "sha256": "d443430ce2521fbbbcb1da0fdb5cb34b0487717484b58b4ef0c8102b77f1f9c3"
+  },
+  {
+    "path": "avalonia/src/OfflineChecks.cs",
+    "bytes": 6223,
+    "sha256": "4e88e13de9140f708485c0a20bf1b0680dcaf8e757d774062e6df9f5a9e2832f"
+  },
+  {
+    "path": "avalonia/src/Processing.cs",
+    "bytes": 7309,
+    "sha256": "1bba20e5d00810c1fe08219ee50a919cb6acdc1996a347afd96d894b5c67d1d9"
+  },
+  {
+    "path": "avalonia/src/Program.cs",
+    "bytes": 1726,
+    "sha256": "bfd77f80dddcb3e2c1e79c937c54a3c2c4aee1fbd201573e1bbde83fee178ecb"
+  },
+  {
+    "path": "avalonia/src/RecoveryStore.cs",
+    "bytes": 7835,
+    "sha256": "02a358fd467a04df6149a4cf951fe2a531ca8c157060dfd2b1d74baa6409fb3d"
+  },
+  {
+    "path": "avalonia/src/RecoveryStoreChecks.cs",
+    "bytes": 4625,
+    "sha256": "556f9d83af5444721dd9a5410692875eaf7a46ed0c78dab25c6a823794921d18"
+  },
+  {
+    "path": "avalonia/src/SessionFile.cs",
+    "bytes": 10269,
+    "sha256": "1302b88d2ef67d0d69211d3ce48183fa731d29467386212fec01b3a10c606110"
+  },
+  {
+    "path": "avalonia/src/SessionFileChecks.cs",
+    "bytes": 4598,
+    "sha256": "d1842303355c9c0e9c23daeb8d80e08be168c9da7e6acf8d3e6ef5566c2908fc"
+  },
+  {
+    "path": "avalonia/src/Studio.Analysis.cs",
+    "bytes": 17173,
+    "sha256": "5f7870d2ea76c794ca0180eaad2349071113457cfc7c1a3dcbf7a0746cb84de5"
+  },
+  {
+    "path": "avalonia/src/Studio.Capture.cs",
+    "bytes": 17348,
+    "sha256": "53591dc56e7b4f00fa29c16bc08dac24622c0c3ca1b5a18a384c9c8ee22b1b08"
+  },
+  {
+    "path": "avalonia/src/Studio.Chain.cs",
+    "bytes": 19396,
+    "sha256": "fae03a9b641831beff4f92961aae38ebccc17da85dc3342d449f0ba908779680"
+  },
+  {
+    "path": "avalonia/src/Studio.ChainLibrary.cs",
+    "bytes": 17733,
+    "sha256": "8ab57d1d6df8dd03555d76bf7ccaacb7587b5bdd10de14013f194d40895a8fea"
+  },
+  {
+    "path": "avalonia/src/Studio.ChainLibraryChecks.cs",
+    "bytes": 5564,
+    "sha256": "08a6d070339fcc388c31d1ae146c6ae50a3b9ca44573f4b9a96064609879e406"
+  },
+  {
+    "path": "avalonia/src/Studio.Dialogs.cs",
+    "bytes": 15052,
+    "sha256": "83592915f02eb660ab34cfb7cf1d592a7071e81586815e963900f16bbcf3eab3"
+  },
+  {
+    "path": "avalonia/src/Studio.DownloadCheck.cs",
+    "bytes": 8908,
+    "sha256": "9ef886363ec1e4d61f48adda1cbc5751c2ef2ef0f3d93a968a8f4df92f9ec650"
+  },
+  {
+    "path": "avalonia/src/Studio.Export.cs",
+    "bytes": 13711,
+    "sha256": "4c97090d908385e8340f4c3b40118d4a1ef149f5e3cfc2758ac92904c440fea0"
+  },
+  {
+    "path": "avalonia/src/Studio.FindTranscript.cs",
+    "bytes": 9358,
+    "sha256": "354d0742d20fd4bdc7642a9bc8358c2535db8f42f67bf3a1232382512abb5d32"
+  },
+  {
+    "path": "avalonia/src/Studio.FindTranscriptChecks.cs",
+    "bytes": 2651,
+    "sha256": "b4e34f424537e79e86c31bcf8422bd3f8e4bf0683c32409d13447e455af06cc3"
+  },
+  {
+    "path": "avalonia/src/Studio.History.cs",
+    "bytes": 6910,
+    "sha256": "8ebdbee85251cfdc41af78c5735dbb3bf0a22a0dbd2fc9b4b3b09e4872f06971"
+  },
+  {
+    "path": "avalonia/src/Studio.Intelligibility.cs",
+    "bytes": 10529,
+    "sha256": "fdbc8f95bc87140d47f2d2c873548e3cdde92cf42cc287d341897f3e0b302677"
+  },
+  {
+    "path": "avalonia/src/Studio.IntelligibilityChecks.cs",
+    "bytes": 3765,
+    "sha256": "a50d594b747ea32ed6d4b35b1b2a0881e3eed2f2f561962a2ea02739fa23c98a"
+  },
+  {
+    "path": "avalonia/src/Studio.Languages.cs",
+    "bytes": 7386,
+    "sha256": "e7bdd39cb6ba9df5e29780f0feed21b42227500627424a2b4c72f8ccb4e6c9be"
+  },
+  {
+    "path": "avalonia/src/Studio.Layout.cs",
+    "bytes": 18400,
+    "sha256": "b89ea17e9052683782ff112ab15883afd1d5d3bf5328d760d0193c11bdc59724"
+  },
+  {
+    "path": "avalonia/src/Studio.Menu.cs",
+    "bytes": 13284,
+    "sha256": "57381e28368922aed7f69119940e60dd5eab2f06a68f8fd39235b25d15fdff0a"
+  },
+  {
+    "path": "avalonia/src/Studio.ModelActionChecks.cs",
+    "bytes": 3233,
+    "sha256": "de9ce2660a5c3c74967db513d660080d150a47920ba131006b46dcafbb6b9f42"
+  },
+  {
+    "path": "avalonia/src/Studio.ModelActions.cs",
+    "bytes": 5234,
+    "sha256": "5d0a71917b2fa73938b9c9f9964621129d015727f0442fb069af49f3c6dd9867"
+  },
+  {
+    "path": "avalonia/src/Studio.Models.cs",
+    "bytes": 13442,
+    "sha256": "ee2758e71a0b4863c59d0c4cf4afe1d6df10d9f4410efdcfd38baca3bde41d44"
+  },
+  {
+    "path": "avalonia/src/Studio.Playback.cs",
+    "bytes": 5587,
+    "sha256": "746e3c77841a8734af6296b52abad7066d32207672bc8412908358ab325e265a"
+  },
+  {
+    "path": "avalonia/src/Studio.Preview.cs",
+    "bytes": 5446,
+    "sha256": "d2f66e1c65d9c4311c0357ae50582bf36e72060f77b0c010bf3727ac92314a93"
+  },
+  {
+    "path": "avalonia/src/Studio.Processing.cs",
+    "bytes": 11495,
+    "sha256": "2b497359c6dcad2e8a091966f4798ead4485b9c2c5d721191e9bb26faa8c1c22"
+  },
+  {
+    "path": "avalonia/src/Studio.Recovery.cs",
+    "bytes": 11984,
+    "sha256": "8d5221d004895acd1d2708339f70750b709139dd6ea758d63db83c8b4aa8523f"
+  },
+  {
+    "path": "avalonia/src/Studio.Session.cs",
+    "bytes": 13841,
+    "sha256": "91dc328b16d28c51d28be852502108c2c7b7176b3355ece221643dd3ba4b8844"
+  },
+  {
+    "path": "avalonia/src/Studio.SessionChecks.cs",
+    "bytes": 10368,
+    "sha256": "38bb3128c9c89252c6c5a4b8e0d59b38185077a2023aa3a90e9b729ec2bf3b86"
+  },
+  {
+    "path": "avalonia/src/Studio.SessionFilters.cs",
+    "bytes": 6650,
+    "sha256": "6800cda9251fcdde9c5625e679edcd018e17dd3672aa36b49f5d213fe63dcaec"
+  },
+  {
+    "path": "avalonia/src/Studio.SessionIO.cs",
+    "bytes": 8995,
+    "sha256": "d3d520c7b7e60b7224b449a0a1ba626e22d92749ca9e57aa14c5ea4a30ffbf7f"
+  },
+  {
+    "path": "avalonia/src/Studio.SessionSpeech.cs",
+    "bytes": 9229,
+    "sha256": "7fcb1c8e8a129c691507f31468e555c65b8ba70f5295990ac449db3aece5fab9"
+  },
+  {
+    "path": "avalonia/src/Studio.SoundLaneChecks.cs",
+    "bytes": 1244,
+    "sha256": "5ed3b1a538bd24a94d2e5969fb3e15dccc8cefd6368b93d8efa9cbe1678afbce"
+  },
+  {
+    "path": "avalonia/src/Studio.Startup.cs",
+    "bytes": 3117,
+    "sha256": "d4cca85ec401448477f9a2191a70e9e39e2915d5f8840c510cb9ad13424717eb"
+  },
+  {
+    "path": "avalonia/src/Studio.Transcript.cs",
+    "bytes": 12284,
+    "sha256": "2b3576f82a3cfa3bd7605bcdd424f1192f9a130bed683361a811faab1bb330fb"
+  },
+  {
+    "path": "avalonia/src/Studio.WorkflowChecks.cs",
+    "bytes": 10133,
+    "sha256": "926c5dfc57d526ec778975e32013c6574be2471060ebab004fe9c0fa85c2d294"
+  },
+  {
+    "path": "avalonia/src/Studio.cs",
+    "bytes": 16579,
+    "sha256": "7dde572b9e4fb2924552e9e05534eef06c147e73f7f51f1855ebd7f2f9d34abd"
+  },
+  {
+    "path": "avalonia/src/Syllamend.Avalonia.csproj",
+    "bytes": 1175,
+    "sha256": "2ad04ded4579cb9ac152013fbe19f8b9c425bc53d0f1ec105c31dd0dc380577c"
+  },
+  {
+    "path": "avalonia/src/Timeline.Events.cs",
+    "bytes": 2789,
+    "sha256": "b285a2bf2544fe341134c364a0e8ec4fb901b78d2ea6c893c1fd7437a9917989"
+  },
+  {
+    "path": "avalonia/src/Timeline.Gain.cs",
+    "bytes": 1870,
+    "sha256": "3487309f8d5a1a4a9c6ebcff5dd5115be59bf8e1b2c47b0f1ab0e09245fdccd3"
+  },
+  {
+    "path": "avalonia/src/Timeline.GainChecks.cs",
+    "bytes": 2288,
+    "sha256": "c7f9c1b609187c471c5d2c7e0f5bf08c2d8ad2e1607f40bc027d2fbafc4bb125"
+  },
+  {
+    "path": "avalonia/src/Timeline.cs",
+    "bytes": 14136,
+    "sha256": "a5bd151ec62388efb2b3a94bace9e65fe786823537819c1b4244cc395f6bb5c7"
+  },
+  {
+    "path": "avalonia/src/TrackPainter.cs",
+    "bytes": 6600,
+    "sha256": "97155a114c06ac65f52276326e8e76ad27bdb87f26265691c9ce1d73ebf64167"
+  },
+  {
+    "path": "avalonia/src/Transport.cs",
+    "bytes": 4609,
+    "sha256": "91376ed68738503458218337b5bf54a942f8ad068b50cff41eec4a882ca08795"
+  },
+  {
+    "path": "avalonia/src/Ui.cs",
+    "bytes": 8511,
+    "sha256": "0116211a5be975a764a66dee4b5b67525d0ee53a95d2f91a794d0fc37710d6d5"
+  },
+  {
+    "path": "avalonia/src/inspect_models.py",
+    "bytes": 1257,
+    "sha256": "9cdc8de754d5bd8bf3aeae2f2679ce2257eda6c1650d7d70f4ba855a17c631bf"
+  },
+  {
+    "path": "avalonia/tools/make-demo.py",
+    "bytes": 974,
+    "sha256": "0c49d69e50d79f82dc3aa1f6e27f5932dc1dd94bfb5b1e9ee1d5284ea826cf31"
+  },
+  {
     "path": "build-flexsed.ps1",
     "bytes": 2439,
     "sha256": "44b745b1c30afc0a39b11e2b2ecf55c6fcfaf95e9c1782266f76e6be2098fe14"
@@ -408,16 +828,6 @@
     "path": "build.ps1",
     "bytes": 555,
     "sha256": "71a4a059469f929b30453d684521e6967d37764a1bebc7139bbd0a8bff537d27"
-  },
-  {
-    "path": "CHANGELOG.md",
-    "bytes": 10052,
-    "sha256": "daf03a76725c1fa06a95afe75bd760775d33b3e9a73e473dec047e8f42590128"
-  },
-  {
-    "path": "CONTRIBUTING.md",
-    "bytes": 1031,
-    "sha256": "cb317cc0bc3c6324be2917f5233584992711fcd0b44b0ad636ac1c86e7a3b168"
   },
   {
     "path": "docs/ARCHITECTURE.md",
@@ -480,9 +890,104 @@
     "sha256": "665b47829bf555882a30a50796b5d0d77c3a5b043ade586a511bae55c70f6ef7"
   },
   {
-    "path": "LICENSE",
+    "path": "licenses/CLAP/APACHE-2.0.txt",
+    "bytes": 11358,
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  {
+    "path": "licenses/CLAP/README.md",
+    "bytes": 4454,
+    "sha256": "3542c5c4ce25e7868f2c9c97c16229d876bd8d02049e1e0f4d7675da0e5b5db6"
+  },
+  {
+    "path": "licenses/CLAP/UPSTREAM_CODE_LICENSE",
+    "bytes": 7048,
+    "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+  },
+  {
+    "path": "licenses/DeepFilterLib/DeepFilterLib-0.5.6.dist-info/license_files/LICENSE",
+    "bytes": 507,
+    "sha256": "3419dd73e7c427e49bdffd9f1e7297438f07aa65ae1b65ae167d6445bfa8fa41"
+  },
+  {
+    "path": "licenses/DeepFilterLib/DeepFilterLib-0.5.6.dist-info/license_files/LICENSE-APACHE",
+    "bytes": 11038,
+    "sha256": "2d71d2472ae6446e986cc9ad3ec6182b91868c639734f838aa1d03888838ef56"
+  },
+  {
+    "path": "licenses/DeepFilterLib/DeepFilterLib-0.5.6.dist-info/license_files/LICENSE-MIT",
+    "bytes": 1102,
+    "sha256": "d38482491663ee5c55bb9fd4a7a193f1652157ba85a4be5d4e8a50649b2cbc3d"
+  },
+  {
+    "path": "licenses/DeepFilterNet/deepfilternet-0.5.6.dist-info/LICENSE",
+    "bytes": 495,
+    "sha256": "f7ef673bf046d823dcd775bdd0768432bd8855f81d0e5e1290a0a48c42e2dca3"
+  },
+  {
+    "path": "licenses/FlexSED/LICENSE",
+    "bytes": 1067,
+    "sha256": "1265290fd05283ade80b96e9101fc5e71ed87ed984b36993eb88a8932674b26a"
+  },
+  {
+    "path": "licenses/FlexSED/provenance.json",
+    "bytes": 270,
+    "sha256": "6cd3eddcf1a5ffec179ce39c34f84232cb7abcf7983d8d00e174c91a96e4734e"
+  },
+  {
+    "path": "licenses/Jinja2/jinja2-3.1.6.dist-info/licenses/LICENSE.txt",
+    "bytes": 1475,
+    "sha256": "3b49dcee4105eb37bac10faf1be260408fe85d252b8e9df2e0979fc1e094437b"
+  },
+  {
+    "path": "licenses/MarkupSafe/markupsafe-3.0.4.dist-info/licenses/LICENSE.txt",
+    "bytes": 1503,
+    "sha256": "4631ec0db5fd90a547e336817264c6798214338146f8ac94b4a57f96ee8c9ec4"
+  },
+  {
+    "path": "licenses/OPUS-MT/CC-BY-4.0.txt",
+    "bytes": 18657,
+    "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411"
+  },
+  {
+    "path": "licenses/OPUS-MT/MODEL_CARD.md",
+    "bytes": 3159,
+    "sha256": "58decd5dfb14dfd59bd63a80286869798f94b7d432d249dd289de467ba9a1417"
+  },
+  {
+    "path": "licenses/OPUS-MT/provenance.json",
+    "bytes": 287,
+    "sha256": "a199091c195c701aec5db4440ff5a6a5226d5221bf5d1ce2afc42c01df9c9880"
+  },
+  {
+    "path": "licenses/PyQt6-Qt6/pyqt6_qt6-6.10.2.dist-info/LICENSE",
+    "bytes": 7687,
+    "sha256": "6c671e2912ec69c0832f32066c0313cee5fdc3bbcbce237822e89f3da58edd4e"
+  },
+  {
+    "path": "licenses/PyQt6/pyqt6-6.10.2.dist-info/licenses/LICENSE",
     "bytes": 35147,
     "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+  },
+  {
+    "path": "licenses/PyQt6_sip/pyqt6_sip-13.13.0.dist-info/licenses/LICENSE",
+    "bytes": 1304,
+    "sha256": "3e6f5b427c36f94ecf86bc01698af7030a1ed6eb3748110d5dbb8d142d804611"
+  },
+  {
+    "path": "licenses/PyYAML/pyyaml-6.0.3.dist-info/licenses/LICENSE",
+    "bytes": 1101,
+    "sha256": "8d3928f9dc4490fd635707cb88eb26bd764102a7282954307d3e5167a577e8a4"
+  },
+  {
+    "path": "licenses/Pygments/pygments-2.21.0.dist-info/licenses/LICENSE",
+    "bytes": 1331,
+    "sha256": "a9d66f1d526df02e29dce73436d34e56e8632f46c275bbdffc70569e882f9f17"
+  },
+  {
+    "path": "licenses/Whisper/LICENSE",
+    "bytes": 1063,
+    "sha256": "b5d65a59060e68c4ff940e1eddfa6f94b2d68fdf58ed7f4dd57721c997e35e9d"
   },
   {
     "path": "licenses/altgraph/altgraph-0.17.5.dist-info/LICENSE",
@@ -525,21 +1030,6 @@
     "sha256": "18577485d3704f1a479ded8e573c0976cfed315fd2fd17983fa988da4c2f70d1"
   },
   {
-    "path": "licenses/CLAP/APACHE-2.0.txt",
-    "bytes": 11358,
-    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
-  },
-  {
-    "path": "licenses/CLAP/README.md",
-    "bytes": 4454,
-    "sha256": "3542c5c4ce25e7868f2c9c97c16229d876bd8d02049e1e0f4d7675da0e5b5db6"
-  },
-  {
-    "path": "licenses/CLAP/UPSTREAM_CODE_LICENSE",
-    "bytes": 7048,
-    "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
-  },
-  {
     "path": "licenses/click/click-8.5.0.dist-info/licenses/LICENSE.txt",
     "bytes": 1475,
     "sha256": "9a8ad106a394e853bfe21f42f4e72d592819a22805d991b5f3275029292b658d"
@@ -570,26 +1060,6 @@
     "sha256": "f1218143d766da3fea66f13396b7f15df46a83303f29bf96ba6e98eb4d42f408"
   },
   {
-    "path": "licenses/DeepFilterLib/DeepFilterLib-0.5.6.dist-info/license_files/LICENSE",
-    "bytes": 507,
-    "sha256": "3419dd73e7c427e49bdffd9f1e7297438f07aa65ae1b65ae167d6445bfa8fa41"
-  },
-  {
-    "path": "licenses/DeepFilterLib/DeepFilterLib-0.5.6.dist-info/license_files/LICENSE-APACHE",
-    "bytes": 11038,
-    "sha256": "2d71d2472ae6446e986cc9ad3ec6182b91868c639734f838aa1d03888838ef56"
-  },
-  {
-    "path": "licenses/DeepFilterLib/DeepFilterLib-0.5.6.dist-info/license_files/LICENSE-MIT",
-    "bytes": 1102,
-    "sha256": "d38482491663ee5c55bb9fd4a7a193f1652157ba85a4be5d4e8a50649b2cbc3d"
-  },
-  {
-    "path": "licenses/DeepFilterNet/deepfilternet-0.5.6.dist-info/LICENSE",
-    "bytes": 495,
-    "sha256": "f7ef673bf046d823dcd775bdd0768432bd8855f81d0e5e1290a0a48c42e2dca3"
-  },
-  {
     "path": "licenses/dependencies.json",
     "bytes": 191547,
     "sha256": "fa90f20e368f8d05ed87e006bcccce7fe3df3249956a60f2f18a5e9b9134d4d9"
@@ -608,16 +1078,6 @@
     "path": "licenses/filelock/filelock-4.2.4.dist-info/licenses/LICENSE",
     "bytes": 1088,
     "sha256": "608c89d5060ae9921adccf3236695bc654a9946e12323ef6c021dfa04e294d48"
-  },
-  {
-    "path": "licenses/FlexSED/LICENSE",
-    "bytes": 1067,
-    "sha256": "1265290fd05283ade80b96e9101fc5e71ed87ed984b36993eb88a8932674b26a"
-  },
-  {
-    "path": "licenses/FlexSED/provenance.json",
-    "bytes": 270,
-    "sha256": "6cd3eddcf1a5ffec179ce39c34f84232cb7abcf7983d8d00e174c91a96e4734e"
   },
   {
     "path": "licenses/fonttools/fonttools-4.67.0.dist-info/licenses/LICENSE",
@@ -685,11 +1145,6 @@
     "sha256": "3409fa91f7ace557894632676656e32264fe5ef7581535725dc9a23774551bd4"
   },
   {
-    "path": "licenses/Jinja2/jinja2-3.1.6.dist-info/licenses/LICENSE.txt",
-    "bytes": 1475,
-    "sha256": "3b49dcee4105eb37bac10faf1be260408fe85d252b8e9df2e0979fc1e094437b"
-  },
-  {
     "path": "licenses/joblib/joblib-1.6.0.dist-info/licenses/LICENSE.txt",
     "bytes": 1527,
     "sha256": "42612911c1872c5e4b43f6ae0e8ee59467cd350332241cf72ce90640264fae6a"
@@ -700,9 +1155,9 @@
     "sha256": "b24c2bf6185f31a124ad6bacccae3071bdc7ad7882de00b00110aa62abb76a15"
   },
   {
-    "path": "licenses/MarkupSafe/markupsafe-3.0.4.dist-info/licenses/LICENSE.txt",
-    "bytes": 1503,
-    "sha256": "4631ec0db5fd90a547e336817264c6798214338146f8ac94b4a57f96ee8c9ec4"
+    "path": "licenses/matplotlib/matplotlib-3.11.2.dist-info/LICENSE",
+    "bytes": 63442,
+    "sha256": "822e8e528147569a41975592aee19c11992ab667ba50451cd929031d5fc74491"
   },
   {
     "path": "licenses/matplotlib/matplotlib/mpl-data/fonts/ttf/LICENSE_DEJAVU",
@@ -713,11 +1168,6 @@
     "path": "licenses/matplotlib/matplotlib/mpl-data/fonts/ttf/LICENSE_STIX",
     "bytes": 5476,
     "sha256": "bab3d31dfef07f483624f2f65f2711e76065b8e7273278b1c071ede1041c9959"
-  },
-  {
-    "path": "licenses/matplotlib/matplotlib-3.11.2.dist-info/LICENSE",
-    "bytes": 63442,
-    "sha256": "822e8e528147569a41975592aee19c11992ab667ba50451cd929031d5fc74491"
   },
   {
     "path": "licenses/mpmath/mpmath-1.3.0.dist-info/LICENSE",
@@ -735,6 +1185,11 @@
     "sha256": "9bc4b721acea749687ba269b46494358a670778828a261ba7d6cb2b696d4011c"
   },
   {
+    "path": "licenses/numpy/numpy-1.26.4.dist-info/LICENSE.txt",
+    "bytes": 48688,
+    "sha256": "e261222a74adff28f88160dac1c5cb302d93b67e9ca989eb83bf311e11a9970a"
+  },
+  {
     "path": "licenses/numpy/numpy/core/include/numpy/random/LICENSE.txt",
     "bytes": 1039,
     "sha256": "d544761558b510866c21f7e8a2d5716fca76e0b98117e3b6b86314db7244d150"
@@ -750,11 +1205,6 @@
     "sha256": "b4bc2f4fa1c95778f1ed3dd8f14706bece399475b978f9f34b5d3cd72521b48a"
   },
   {
-    "path": "licenses/numpy/numpy-1.26.4.dist-info/LICENSE.txt",
-    "bytes": 48688,
-    "sha256": "e261222a74adff28f88160dac1c5cb302d93b67e9ca989eb83bf311e11a9970a"
-  },
-  {
     "path": "licenses/onnxruntime/onnxruntime/LICENSE",
     "bytes": 1094,
     "sha256": "c250d6278f0b47a6439fb7592b08b58a55eb9f535aa49a1db63211c3f982b674"
@@ -763,21 +1213,6 @@
     "path": "licenses/onnxruntime/onnxruntime/ThirdPartyNotices.txt",
     "bytes": 333022,
     "sha256": "e00f828e0a33de591a355ae6606d2625f5758da7d2c844db7821c9dd3e3647b6"
-  },
-  {
-    "path": "licenses/OPUS-MT/CC-BY-4.0.txt",
-    "bytes": 18657,
-    "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411"
-  },
-  {
-    "path": "licenses/OPUS-MT/MODEL_CARD.md",
-    "bytes": 3159,
-    "sha256": "58decd5dfb14dfd59bd63a80286869798f94b7d432d249dd289de467ba9a1417"
-  },
-  {
-    "path": "licenses/OPUS-MT/provenance.json",
-    "bytes": 287,
-    "sha256": "a199091c195c701aec5db4440ff5a6a5226d5221bf5d1ce2afc42c01df9c9880"
   },
   {
     "path": "licenses/packaging/packaging-23.2.dist-info/LICENSE",
@@ -825,9 +1260,9 @@
     "sha256": "0a9e78156ae8b96caf1b4f11ac2df424b83de29736f9e757630548a6272fdf90"
   },
   {
-    "path": "licenses/Pygments/pygments-2.21.0.dist-info/licenses/LICENSE",
-    "bytes": 1331,
-    "sha256": "a9d66f1d526df02e29dce73436d34e56e8632f46c275bbdffc70569e882f9f17"
+    "path": "licenses/pyinstaller-hooks-contrib/pyinstaller_hooks_contrib-2026.9.dist-info/licenses/LICENSE",
+    "bytes": 27666,
+    "sha256": "91d0baaff00773038e72c0a1fc9d5d2d38706b7a2b9c04f34296608f931b9cd0"
   },
   {
     "path": "licenses/pyinstaller/pyinstaller-6.19.0.dist-info/licenses/COPYING.txt",
@@ -840,11 +1275,6 @@
     "sha256": "0598064c7d2718e38d7914a7d08343b2fa008e3bea9ebba2aa7a6ffa5900dd64"
   },
   {
-    "path": "licenses/pyinstaller-hooks-contrib/pyinstaller_hooks_contrib-2026.9.dist-info/licenses/LICENSE",
-    "bytes": 27666,
-    "sha256": "91d0baaff00773038e72c0a1fc9d5d2d38706b7a2b9c04f34296608f931b9cd0"
-  },
-  {
     "path": "licenses/pyloudnorm/pyloudnorm-0.1.1.dist-info/LICENSE",
     "bytes": 1076,
     "sha256": "1616faebaa2add8b57d4f76403c0c4aa427fdb0d241d8e52b7a12dce4906beaa"
@@ -853,21 +1283,6 @@
     "path": "licenses/pyparsing/pyparsing-3.3.3.dist-info/licenses/LICENSE",
     "bytes": 1062,
     "sha256": "a5425f9dc14ac74d4c5f0b679e941f2442e32cca7452a4418d5b1a49893ebe4e"
-  },
-  {
-    "path": "licenses/PyQt6/pyqt6-6.10.2.dist-info/licenses/LICENSE",
-    "bytes": 35147,
-    "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
-  },
-  {
-    "path": "licenses/PyQt6-Qt6/pyqt6_qt6-6.10.2.dist-info/LICENSE",
-    "bytes": 7687,
-    "sha256": "6c671e2912ec69c0832f32066c0313cee5fdc3bbcbce237822e89f3da58edd4e"
-  },
-  {
-    "path": "licenses/PyQt6_sip/pyqt6_sip-13.13.0.dist-info/licenses/LICENSE",
-    "bytes": 1304,
-    "sha256": "3e6f5b427c36f94ecf86bc01698af7030a1ed6eb3748110d5dbb8d142d804611"
   },
   {
     "path": "licenses/pyreadline3/pyreadline3-3.5.6.dist-info/licenses/LICENSE.md",
@@ -895,11 +1310,6 @@
     "sha256": "dfa83b3e2709adfcdb838d9ad55823ca674abb780e60563d9dd9544ccbf785e9"
   },
   {
-    "path": "licenses/PyYAML/pyyaml-6.0.3.dist-info/licenses/LICENSE",
-    "bytes": 1101,
-    "sha256": "8d3928f9dc4490fd635707cb88eb26bd764102a7282954307d3e5167a577e8a4"
-  },
-  {
     "path": "licenses/regex/regex-2026.9.29.dist-info/licenses/LICENSE.txt",
     "bytes": 11792,
     "sha256": "3d220c06594b826bbabf110312f60f385f99e57e529fa4b9e536f79091f8b4c7"
@@ -925,6 +1335,11 @@
     "sha256": "1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6"
   },
   {
+    "path": "licenses/scipy/scipy-1.17.1.dist-info/LICENSE.txt",
+    "bytes": 46756,
+    "sha256": "564d63dbef2ef3eb1dec94908966d3edf5f11c487ee2cf2baf8bf3faef01bdd9"
+  },
+  {
     "path": "licenses/scipy/scipy/_lib/_uarray/LICENSE",
     "bytes": 1543,
     "sha256": "e4c4acc31e8287066d7c995d26e3ef902ca1977ee187b260b11c278366503811"
@@ -943,11 +1358,6 @@
     "path": "licenses/scipy/scipy/spatial/qhull_src/COPYING_QHULL.txt",
     "bytes": 1759,
     "sha256": "2a6ebb495e26dd5f88cbc40c593733da6edb27b64936f70409cd5a1acafb1c32"
-  },
-  {
-    "path": "licenses/scipy/scipy-1.17.1.dist-info/LICENSE.txt",
-    "bytes": 46756,
-    "sha256": "564d63dbef2ef3eb1dec94908966d3edf5f11c487ee2cf2baf8bf3faef01bdd9"
   },
   {
     "path": "licenses/setuptools/setuptools-65.5.0.dist-info/LICENSE",
@@ -985,14 +1395,14 @@
     "sha256": "317dfba8116739654c8c2d8acbc9c7edfcf34e3932e7a4b15307435228f98c3a"
   },
   {
-    "path": "licenses/soxr/soxr-1.1.0.dist-info/licenses/LICENSE-libsoxr.txt",
-    "bytes": 1047,
-    "sha256": "73b946c198ad27fc2ae7bea2de6ec6d1b6c0733340d1759a450150271347e5af"
-  },
-  {
     "path": "licenses/soxr/soxr-1.1.0.dist-info/licenses/LICENSE-PFFFT.txt",
     "bytes": 2174,
     "sha256": "7847a2f45a0da613240a7e542980677c16613b1c8258190c15f8bf275032bb2d"
+  },
+  {
+    "path": "licenses/soxr/soxr-1.1.0.dist-info/licenses/LICENSE-libsoxr.txt",
+    "bytes": 1047,
+    "sha256": "73b946c198ad27fc2ae7bea2de6ec6d1b6c0733340d1759a450150271347e5af"
   },
   {
     "path": "licenses/soxr/soxr-1.1.0.dist-info/licenses/LICENSE.txt",
@@ -1000,14 +1410,14 @@
     "sha256": "16ce7f03077f25fac6a9b89fdf6136927595f6b85db9197381ee99c1ecba357b"
   },
   {
-    "path": "licenses/sympy/sympy/parsing/latex/LICENSE.txt",
-    "bytes": 1075,
-    "sha256": "007bc30a58fa40a996e772047120de4eaf31f5110e4f9c3b5f93fcdfbe2eaca1"
-  },
-  {
     "path": "licenses/sympy/sympy-1.14.0.dist-info/licenses/LICENSE",
     "bytes": 7885,
     "sha256": "07a5e9819f727b4986ad2829c7a29a6320d42575f720eb24d71b7fef573a0286"
+  },
+  {
+    "path": "licenses/sympy/sympy/parsing/latex/LICENSE.txt",
+    "bytes": 1075,
+    "sha256": "007bc30a58fa40a996e772047120de4eaf31f5110e4f9c3b5f93fcdfbe2eaca1"
   },
   {
     "path": "licenses/torch/torch-2.8.0+cpu.dist-info/LICENSE",
@@ -1048,11 +1458,6 @@
     "path": "licenses/websockets/websockets-17.4.dist-info/licenses/LICENSE",
     "bytes": 1538,
     "sha256": "0f44514998aca209d3482d10204a8adf2aa4296ff157a36a5c0922f2280632d3"
-  },
-  {
-    "path": "licenses/Whisper/LICENSE",
-    "bytes": 1063,
-    "sha256": "b5d65a59060e68c4ff940e1eddfa6f94b2d68fdf58ed7f4dd57721c997e35e9d"
   },
   {
     "path": "licenses/win32_setctime/win32_setctime-1.2.0.dist-info/LICENSE",
@@ -1100,19 +1505,9 @@
     "sha256": "db394c623ad287fb4bb1f5df9bd2727b40da9813f7cf6dcacc2567050c856b2b"
   },
   {
-    "path": "PSScriptAnalyzerSettings.psd1",
-    "bytes": 945,
-    "sha256": "794a1e091b72f5570cb7520c2a51c12bdbf8cf1dd5a30654bf63166c29a47928"
-  },
-  {
     "path": "pyproject.toml",
     "bytes": 1061,
     "sha256": "95d7db2dcf388482c329e897f60d8ef7e629482bc7bf1e41e6939abe43ad4e03"
-  },
-  {
-    "path": "README.md",
-    "bytes": 12962,
-    "sha256": "0ae460fa0d118f6cb29765ff9d1a340f5eed9f0b14d9bdc07d829fc58a0aa844"
   },
   {
     "path": "requirements-dev.txt",
@@ -1145,24 +1540,14 @@
     "sha256": "92a2e224d569097339b6e0a26e7b813c7d0d57804592f0522d9b785ac1ea6134"
   },
   {
-    "path": "SECURITY.md",
-    "bytes": 1021,
-    "sha256": "27b225554d8cf95694c8d3b2b887c85599faecb502e31140f790be2d9b89e9bd"
-  },
-  {
-    "path": "Syllamend.spec",
-    "bytes": 7861,
-    "sha256": "fc56b03870a9cf7218563ea285babc6769d4d975605515b197236080a93dc43a"
-  },
-  {
     "path": "tests/conftest.py",
     "bytes": 314,
     "sha256": "31eb2c627c80acca2067602bc63b5cf2e3950bf83279e33e14ccdf5064220393"
   },
   {
     "path": "tests/test_audio.py",
-    "bytes": 4641,
-    "sha256": "05fcf158e72490e2dc14eb0ed555128cb36052d6f3b7cac7fe2c0e290cd964c6"
+    "bytes": 6704,
+    "sha256": "e9e46530f9d65f0bf2d0e710f7f76f4af9413e8b59a44dc17b8572e1082e6b92"
   },
   {
     "path": "tests/test_batch_speech.py",
@@ -1275,11 +1660,6 @@
     "sha256": "7c0f64e3c38a18909c22c65e187dd54223caeb4627458182b9359b2d2fa6d7e6"
   },
   {
-    "path": "THIRD_PARTY_NOTICES.md",
-    "bytes": 5120,
-    "sha256": "2479198dda4657ed340ef29c3cb1368d078e1ae575c6a9fdb4c3dbd382382b6c"
-  },
-  {
     "path": "tools/build_model_packs.py",
     "bytes": 4568,
     "sha256": "3ceaa248b6aed5e6be31e22fd3e377de90981aa8a135ef053ba6fbf876cb23c3"
@@ -1331,8 +1711,8 @@
   },
   {
     "path": "tools/export_public.py",
-    "bytes": 6603,
-    "sha256": "cb94f119a775869a7c56681e0faa8815acac6833ebe4475fc3e07d3ec753341e"
+    "bytes": 10348,
+    "sha256": "a59c9b16993841e264bbc983f3884652c75e408046228f41bfb15214a990ba5b"
   },
   {
     "path": "tools/finalize_flexsed_release.py",
@@ -1446,8 +1826,8 @@
   },
   {
     "path": "voxloom/audio.py",
-    "bytes": 5028,
-    "sha256": "11f849be6a435d748300103cfd4b8fc4ba0a883af4b0af2b0ce8b8d4ce81832d"
+    "bytes": 6930,
+    "sha256": "b63f1e52b5d4382a18a500be54ad2818fd85fc47b0b7ca7d3a588e17ada96fb6"
   },
   {
     "path": "voxloom/diagnostics.py",
@@ -1561,8 +1941,8 @@
   },
   {
     "path": "voxloom/speech.py",
-    "bytes": 8595,
-    "sha256": "18fa06f2ad35726717f88e37158f021a0e120ab14d7fc37410300596ee72ba0b"
+    "bytes": 8601,
+    "sha256": "a67a88e5a6fc28b4d79d0b2807e541a765ea44433d0cd3205db36e498c59f748"
   },
   {
     "path": "voxloom/startup.py",
@@ -1591,8 +1971,8 @@
   },
   {
     "path": "voxloom/vosk_speech.py",
-    "bytes": 3599,
-    "sha256": "29cf255eeb5f6459a2f15c8ddfed31314943f6edea41ce25abd801eb214b6f7d"
+    "bytes": 3605,
+    "sha256": "72bbd1c09f7b1453468e074ce4a8c93b0cec557767c73092c9294d5c35d1b8c7"
   },
   {
     "path": "voxloom/window.py",

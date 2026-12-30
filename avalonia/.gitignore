@@ -1,0 +1,26 @@
+bin/
+obj/
+app/
+artifacts/
+engine/
+release/
+build/
+*.user
+.vs/
+*.syllamend
+*.pdb
+*.dll
+*.exe
+*.zip
+
+# Only the synthetic fixtures pinned by tools/export_public.py belong in Git.
+/demo/*
+!/demo/Voice in noise.wav
+!/demo/Stereo test.wav
+!/demo/source.npy
+!/demo/deepfilter.npy
+!/demo/transcript.json
+/screenshots/*
+!/screenshots/startup-en.png
+!/screenshots/wave-en.png
+!/screenshots/chain-empty-en.png

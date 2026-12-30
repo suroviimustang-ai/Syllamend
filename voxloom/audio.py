@@ -127,7 +127,51 @@ def save_audio(path: str, data: np.ndarray, rate: int) -> None:
         Path(temporary).unlink(missing_ok=True)
 
 
-def mono_for_speech(data: np.ndarray) -> np.ndarray:
-    # Pick the strongest channel; averaging antiphase stereo can erase speech.
-    energy = np.mean(np.square(data, dtype=np.float64), axis=0)
-    return data[:, int(np.argmax(energy))].copy()
+def _speech_scores(channel: np.ndarray, rate: int) -> np.ndarray:
+    """Average eight 32 ms Silero frames per decision, using bounded batches."""
+    from faster_whisper.vad import get_vad_model
+
+    model = get_vad_model()
+    # 64 seconds is an integral number of windows at both sample rates.
+    batch = 64 * rate
+    blocks = []
+    for start in range(0, len(channel), batch):
+        audio = resample(channel[start : start + batch], rate, 16000)
+        # Silero writes to its context buffer. Never pass a view of the source.
+        padded = np.pad(audio, (0, -len(audio) % 512))
+        blocks.append(model(padded).reshape(-1))
+    scores = np.concatenate(blocks)
+    return np.pad(scores, (0, -len(scores) % 8), mode="edge").reshape(-1, 8).mean(1)
+
+
+def mono_for_speech(data: np.ndarray, rate: int = 16000) -> np.ndarray:
+    """Follow speech across microphones for ASR without summing opposite phases."""
+    if data.shape[1] == 1 or not len(data):
+        return data[:, 0].copy()
+    if data.shape[1] == 2 and (
+        np.array_equal(data[:, 0], data[:, 1])
+        or np.array_equal(data[:, 0], -data[:, 1])
+    ):
+        return data[:, 0].copy()
+
+    scores = np.column_stack([_speech_scores(ch, rate) for ch in data.T])
+    voiced = np.flatnonzero(scores.max(axis=1) >= 0.35)
+    if not len(voiced):
+        # No reliable voice evidence (e.g. a very short selection).
+        return max(data.T, key=lambda ch: np.mean(ch**2, dtype=np.float64)).copy()
+
+    previous = voiced[0]
+    active = int(scores[previous].argmax())
+    result = np.empty(len(data), dtype=np.float32)
+    start = 0
+    for index in voiced[1:]:
+        best = int(scores[index].argmax())
+        # Keep a stable microphone for similar scores. Switch in the middle
+        # of a pause when possible, preserving the next phrase's onset.
+        if scores[index, best] > scores[index, active] + 0.2:
+            boundary = round((previous + 1 + index) * 0.128 * rate)
+            result[start:boundary] = data[start:boundary, active]
+            start, active = boundary, best
+        previous = index
+    result[start:] = data[start:, active]
+    return result

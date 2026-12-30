@@ -173,7 +173,7 @@ def create_whisper_engine(model: str):
 
 
 def transcribe_with_engine(engine, data: np.ndarray, rate: int, language: str) -> dict:
-    audio = resample(mono_for_speech(data), rate, 16000)
+    audio = resample(mono_for_speech(data, rate), rate, 16000)
     parts, info = engine.transcribe(
         audio,
         language=None if language == "auto" else language,

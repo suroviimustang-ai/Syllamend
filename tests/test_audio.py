@@ -1,5 +1,10 @@
+import subprocess
+import sys
+from pathlib import Path
+
 import numpy as np
 import pytest
+from scipy import signal
 
 from voxloom.audio import (
     bounds,
@@ -44,6 +49,63 @@ def test_invalid_audio_and_selection(audio):
 def test_antiphase_speech_not_cancelled(audio):
     x, _ = audio
     assert np.max(np.abs(mono_for_speech(x))) > 0.19
+
+
+def test_asr_follows_quiet_speech_when_microphones_swap(tmp_path):
+    path = (
+        Path(__file__).parents[1] / "assets/benchmarks/strong-noise/audio/00-clean.wav"
+    )
+    source, sr = load_audio(str(path))
+    rate = 22050
+    voice = resample(source[sr : 5 * sr, 0], sr, rate)
+    voice *= 10 ** (-32 / 20) / np.std(voice)
+    noise = signal.sosfilt(
+        signal.butter(2, [100, 1700], btype="bandpass", fs=rate, output="sos"),
+        np.random.default_rng(54209).normal(size=len(voice)),
+    )
+    noise *= 0.1 / np.std(noise)
+    stereo = np.column_stack((noise, voice)).astype(np.float32)
+    gap = np.zeros((rate, 2), np.float32)
+    both = np.vstack((stereo, gap, stereo[:, ::-1]))
+    source_file = tmp_path / "stereo.npy"
+    output = tmp_path / "asr.npy"
+    np.save(source_file, both)
+    # Load native inference libraries outside the Qt test process, like --worker.
+    subprocess.run(
+        [
+            sys.executable,
+            "-c",
+            """
+import sys
+import numpy as np
+from voxloom.audio import mono_for_speech
+
+audio = np.load(sys.argv[1], mmap_mode="r")
+rate = int(sys.argv[3])
+clips = (audio, audio[:4 * rate], audio[-4 * rate:])
+np.save(sys.argv[2], np.concatenate([mono_for_speech(x, rate) for x in clips]))
+""",
+            str(source_file),
+            str(output),
+            str(rate),
+        ],
+        check=True,
+        cwd=Path(__file__).parents[1],
+        timeout=90,
+    )
+    expected = np.r_[voice, gap[:, 0], voice, voice, voice]
+    np.testing.assert_array_equal(np.load(output), expected)
+
+
+def test_asr_manual_channel_bypasses_detection(monkeypatch):
+    def unexpected(*args):
+        pytest.fail("Manual channel selection must bypass VAD routing")
+
+    monkeypatch.setattr("voxloom.audio._speech_scores", unexpected)
+    manual = np.ones((48, 1), dtype=np.float32)
+    output = mono_for_speech(manual, 48000)
+    np.testing.assert_array_equal(output, manual[:, 0])
+    assert not np.shares_memory(output, manual)
 
 
 @pytest.mark.parametrize("fundamental", [50, 60, 137.5])

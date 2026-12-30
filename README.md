@@ -29,6 +29,19 @@
   <a href="docs/BUILDING.md"><img src="https://img.shields.io/badge/Python-3.11-blue" alt="Python 3.11"></a>
 </p>
 
+## Try the Avalonia preview on Windows
+
+[**Syllamend Avalonia 0.6.0 Preview**](avalonia/README.md) adds editable
+sessions, recovery, reusable filter chains, transcript search and side-by-side
+intelligibility scores. It runs alongside Classic. The compact Windows build
+offers ten optional model packs through **Models**.
+
+[![Syllamend Avalonia with speech markers, before and after waveforms, and a timed English transcript](avalonia/screenshots/wave-en.png)](avalonia/README.md)
+
+[Preview setup and source](avalonia/README.md) · [Version comparison](avalonia/PORTING.md) · [Releases](https://github.com/suroviimustang-ai/Syllamend/releases)
+
+## Syllamend Classic
+
 **Syllamend 0.9.0** is the first release under the new name. If you already use
 VoxLoom Studio, your language, preferences and downloaded models carry forward.
 The [previous VoxLoom release](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/tag/v0.8.0) is also available.

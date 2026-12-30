@@ -50,7 +50,7 @@ def create_engine(path: str | None):
 def transcribe_with_engine(engine, data, rate, language=None):
     from vosk import KaldiRecognizer
 
-    audio = resample(mono_for_speech(validate(data, rate)), rate, 16000)
+    audio = resample(mono_for_speech(validate(data, rate), rate), rate, 16000)
     pcm = np.clip(np.rint(np.clip(audio, -1, 1) * 32768), -32768, 32767).astype("<i2")
     recognizer = KaldiRecognizer(engine, 16000)
     recognizer.SetWords(True)

@@ -78,6 +78,91 @@ DOCS = (
 )
 
 
+# Keep generated builds, user sessions, recordings and QA logs out of source
+# distributions. New desktop files must be reviewed and listed individually.
+AVALONIA_SOURCES = (
+    ".gitignore",
+    "build.ps1",
+    "CHANGELOG.md",
+    "PORTING.md",
+    "README.md",
+    "packaging/windows/build-engine.ps1",
+    "packaging/windows/build-offline.ps1",
+    "packaging/windows/collect-desktop-notices.ps1",
+    "packaging/windows/engine.py",
+    "packaging/windows/engine.spec",
+    "packaging/windows/Syllamend-Avalonia.iss",
+    "src/Audio.cs",
+    "src/ChainChecks.cs",
+    "src/Checks.cs",
+    "src/Engine.cs",
+    "src/Engine.Tools.cs",
+    "src/Filters.cs",
+    "src/inspect_models.py",
+    "src/OfflineChecks.cs",
+    "src/Processing.cs",
+    "src/Program.cs",
+    "src/RecoveryStore.cs",
+    "src/RecoveryStoreChecks.cs",
+    "src/SessionFile.cs",
+    "src/SessionFileChecks.cs",
+    "src/Studio.Analysis.cs",
+    "src/Studio.Capture.cs",
+    "src/Studio.Chain.cs",
+    "src/Studio.ChainLibrary.cs",
+    "src/Studio.ChainLibraryChecks.cs",
+    "src/Studio.cs",
+    "src/Studio.Dialogs.cs",
+    "src/Studio.DownloadCheck.cs",
+    "src/Studio.Export.cs",
+    "src/Studio.FindTranscript.cs",
+    "src/Studio.FindTranscriptChecks.cs",
+    "src/Studio.History.cs",
+    "src/Studio.Intelligibility.cs",
+    "src/Studio.IntelligibilityChecks.cs",
+    "src/Studio.Languages.cs",
+    "src/Studio.Layout.cs",
+    "src/Studio.Menu.cs",
+    "src/Studio.ModelActionChecks.cs",
+    "src/Studio.ModelActions.cs",
+    "src/Studio.Models.cs",
+    "src/Studio.Playback.cs",
+    "src/Studio.Preview.cs",
+    "src/Studio.Processing.cs",
+    "src/Studio.Recovery.cs",
+    "src/Studio.Session.cs",
+    "src/Studio.SessionChecks.cs",
+    "src/Studio.SessionFilters.cs",
+    "src/Studio.SessionIO.cs",
+    "src/Studio.SessionSpeech.cs",
+    "src/Studio.SoundLaneChecks.cs",
+    "src/Studio.Startup.cs",
+    "src/Studio.Transcript.cs",
+    "src/Studio.WorkflowChecks.cs",
+    "src/Syllamend.Avalonia.csproj",
+    "src/Timeline.cs",
+    "src/Timeline.Events.cs",
+    "src/Timeline.Gain.cs",
+    "src/Timeline.GainChecks.cs",
+    "src/TrackPainter.cs",
+    "src/Transport.cs",
+    "src/Ui.cs",
+    "tools/make-demo.py",
+)
+
+# Synthetic speech, the two cached demo tracks, their transcript and reviewed
+# screenshots. Pin all eight so a local replacement cannot be published by name.
+AVALONIA_FIXTURES = {
+    "avalonia/demo/deepfilter.npy": "76fc5eedf4e0038cd990693d97acda9267f976a02c9d659c36262fd3c2095ec0",
+    "avalonia/demo/source.npy": "fae084ea4a2e60f151ae5f463d1e76444b39177d8bb8fbdb1b3f2d99993fcda4",
+    "avalonia/demo/Stereo test.wav": "833fa162cd03c4b5781dbcc284c666e08e0b11c1fe3891cad00c719572cb17ae",
+    "avalonia/demo/transcript.json": "66e62c88f9385dbd4bcea76226ae8b1fced9e69983d41f38e2f081aacc0912fc",
+    "avalonia/demo/Voice in noise.wav": "b2efeb8a37f1461ecad74fe743aa0d4ab14b1a00ce08a2c2cbcecc0bc3e28fdf",
+    "avalonia/screenshots/chain-empty-en.png": "958dcaa7c159f486b9b84c24d0023026229714837703b294b75cac0c14e8471a",
+    "avalonia/screenshots/startup-en.png": "3c9ca2000a16abcdf1c21b7ababb50cbd6933d19f789e37bb04b741af18a737a",
+    "avalonia/screenshots/wave-en.png": "faf0dae726c3aad0d456661ab3d679d80f0523986c05d08c3b9eeb99a70234e7",
+}
+
 PUBLIC_DEMO_AUDIO = {
     "assets/benchmarks/strong-noise/audio/00-clean.wav": "f5ae7c53857f0629eaa9d0513cfe850c86f126cf8b923526a57f979eac261850",
     "assets/benchmarks/strong-noise/audio/01-noisy.wav": "3b1211ac34afb22d9509c55604d377d97b395ac1e40118f648f8910640deeee2",
@@ -102,6 +187,8 @@ def export(destination):
     paths = [ROOT / name for name in TOP]
     paths += [ROOT / "tools" / name for name in TOOLS]
     paths += [ROOT / "docs" / name for name in DOCS]
+    paths += [ROOT / "avalonia" / name for name in AVALONIA_SOURCES]
+    paths += [ROOT / name for name in AVALONIA_FIXTURES]
     paths += [ROOT / "packaging/Syllamend-FlexSED.iss"]
     paths += [
         ROOT / "packaging/Syllamend-Compact.iss",
@@ -120,7 +207,13 @@ def export(destination):
     manifest = []
     for source in sorted(set(paths)):
         relative = source.relative_to(ROOT)
-        if source.suffix.lower() in (
+        if relative.parts[0] == "avalonia" and source.resolve() != source:
+            raise ValueError(f"Unexpected link in desktop sources: {relative}")
+        approved = AVALONIA_FIXTURES.get(relative.as_posix())
+        if approved is not None:
+            if digest(source) != approved:
+                raise ValueError(f"Unreviewed desktop fixture: {relative}")
+        elif source.suffix.lower() in (
             ".wav",
             ".flac",
             ".mp3",
@@ -141,7 +234,7 @@ def export(destination):
                 )
         if source.stat().st_size >= 95 * 1024**2:
             raise ValueError(f"File too large for public sources: {relative}")
-        if source.suffix not in (".png", ".ico", ".icns", ".wav"):
+        if source.suffix not in (".png", ".ico", ".icns", ".wav", ".npy"):
             content = source.read_text(encoding="utf-8-sig", errors="replace")
             # Literal local-user paths and likely credential formats, not generic examples.
             if re.search(

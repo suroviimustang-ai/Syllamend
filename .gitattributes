@@ -1,6 +1,8 @@
 * text=auto
 *.py text eol=lf
 *.spec text eol=lf
+*.cs text eol=lf
+*.csproj text eol=lf
 *.toml text eol=lf
 *.yml text eol=lf
 *.md text eol=lf
@@ -9,3 +11,6 @@
 *.png binary
 *.ico binary
 *.icns binary
+*.wav binary
+*.npy binary
+avalonia/demo/transcript.json text eol=lf
