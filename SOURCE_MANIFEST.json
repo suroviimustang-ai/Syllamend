@@ -41,8 +41,8 @@
   },
   {
     "path": "CHANGELOG.md",
-    "bytes": 10052,
-    "sha256": "daf03a76725c1fa06a95afe75bd760775d33b3e9a73e473dec047e8f42590128"
+    "bytes": 10467,
+    "sha256": "7b86b88fa0965d69cfb076946d77f8ecc71a591e3b87ee55aea0e61cd78f545a"
   },
   {
     "path": "CONTRIBUTING.md",
@@ -61,8 +61,8 @@
   },
   {
     "path": "README.md",
-    "bytes": 13408,
-    "sha256": "77af593c15dad3bb8b85eb4ad06fded4367a9751be46d86d29ecad864da6846a"
+    "bytes": 13860,
+    "sha256": "77d1547b3b878f7dcef2e5f424b8cd2d3cfc9147f0e3d90e2b4a2355df9265ca"
   },
   {
     "path": "SECURITY.md",
@@ -461,8 +461,8 @@
   },
   {
     "path": "avalonia/README.md",
-    "bytes": 20468,
-    "sha256": "04f3bdfdd88462e965452d12cdf59c3cc41070f8920d27abc3ea0a247a344e46"
+    "bytes": 20716,
+    "sha256": "112c34ba93c61e318936428378d7b86639455c11cb771a8ce93a78d13354e340"
   },
   {
     "path": "avalonia/build.ps1",
@@ -856,8 +856,8 @@
   },
   {
     "path": "docs/DOWNLOADS.md",
-    "bytes": 12974,
-    "sha256": "09c18cd948b7197c1402b2d3ac2b27237d33cecdfeb95b69bdbacfcaa163297b"
+    "bytes": 13600,
+    "sha256": "c2d2326f7f528f1705552ae82b0a50cfaa55f1bef941106229cb95071e3dae23"
   },
   {
     "path": "docs/LICENSES.md",

@@ -2,10 +2,21 @@
 
 ## Unreleased
 
+- In automatic stereo mode, transcription can follow speech as it moves
+  between microphones. Manual channel selection still takes priority.
 - Include verified English and Russian Vosk models when following the full
   source-build guide. The build checks both language folders before packaging.
 - Keep packaged model checks in the project's test directory when a developer
   has set a personal model location.
+
+## Avalonia 0.6.0 Preview for Windows
+
+- Start a separate [Avalonia preview](avalonia/README.md) alongside Classic.
+  See the [preview changelog](avalonia/CHANGELOG.md) for session recovery,
+  filter chains, timeline tools and transcript editing.
+- The [compact installer](https://github.com/suroviimustang-ai/Syllamend/releases/tag/avalonia-v0.6.0) includes
+  speech detection and basic cleanup. Ten additional model packs are available
+  in **Models**.
 
 ## 0.9.0 — Syllamend
 

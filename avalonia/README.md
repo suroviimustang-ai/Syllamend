@@ -6,17 +6,21 @@ and uses its own preferences and model folder.
 
 ![The English Avalonia workspace with five detected phrases, A/B waveforms and an editable transcript](screenshots/wave-en.png)
 
-[Release downloads](https://github.com/suroviimustang-ai/Syllamend/releases) ·
+[Release downloads](https://github.com/suroviimustang-ai/Syllamend/releases/tag/avalonia-v0.6.0) ·
 [Build from source](#engine-and-build) · [Changes](CHANGELOG.md) ·
 [Feature comparison and limitations](PORTING.md) · [Model sources](../docs/MODULES.md)
 
 ## Install the Windows preview
 
-1. On the [Releases page](https://github.com/suroviimustang-ai/Syllamend/releases)
-   look for **Syllamend Avalonia 0.6.0 Preview** under **Pre-release**.
-   Download **Syllamend-Avalonia-Setup-0.6.0-Compact-win-x64.exe** and
-   its matching SHA-256 file. The setup is unsigned. Compare the checksum
-   with *Get-FileHash* in PowerShell before running a copy you trust.
+1. Download the [Windows x64 installer](https://github.com/suroviimustang-ai/Syllamend/releases/download/avalonia-v0.6.0/Syllamend-Avalonia-Setup-0.6.0-Compact-win-x64.exe) and
+   its [SHA-256 checksum](https://github.com/suroviimustang-ai/Syllamend/releases/download/avalonia-v0.6.0/Syllamend-Avalonia-Setup-0.6.0-Compact-win-x64.exe.sha256).
+   The setup is unsigned. In PowerShell, open the download directory and
+   compare the result below with the checksum before running setup.
+
+   ```powershell
+   Get-FileHash .\Syllamend-Avalonia-Setup-0.6.0-Compact-win-x64.exe -Algorithm SHA256
+   ```
+
 2. Run setup on Windows 10 or 11 x64. Choose English or Russian. Start
    **Syllamend Avalonia** from the Start menu. The compact installer
    includes the .NET runtime, a local audio engine, Silero VAD, RNNoise

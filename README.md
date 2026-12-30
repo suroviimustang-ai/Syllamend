@@ -31,6 +31,8 @@
 
 ## Try the Avalonia preview on Windows
 
+[**Download 0.6.0 Preview for Windows 10/11 x64**](https://github.com/suroviimustang-ai/Syllamend/releases/download/avalonia-v0.6.0/Syllamend-Avalonia-Setup-0.6.0-Compact-win-x64.exe) · [SHA-256](https://github.com/suroviimustang-ai/Syllamend/releases/download/avalonia-v0.6.0/Syllamend-Avalonia-Setup-0.6.0-Compact-win-x64.exe.sha256) · [Release notes](https://github.com/suroviimustang-ai/Syllamend/releases/tag/avalonia-v0.6.0)
+
 [**Syllamend Avalonia 0.6.0 Preview**](avalonia/README.md) adds editable
 sessions, recovery, reusable filter chains, transcript search and side-by-side
 intelligibility scores. It runs alongside Classic. The compact Windows build
@@ -38,7 +40,7 @@ offers ten optional model packs through **Models**.
 
 [![Syllamend Avalonia with speech markers, before and after waveforms, and a timed English transcript](avalonia/screenshots/wave-en.png)](avalonia/README.md)
 
-[Preview setup and source](avalonia/README.md) · [Version comparison](avalonia/PORTING.md) · [Releases](https://github.com/suroviimustang-ai/Syllamend/releases)
+[Preview setup and source](avalonia/README.md) · [Version comparison](avalonia/PORTING.md) · [Classic downloads for Windows, macOS and Linux](docs/DOWNLOADS.md#syllamend-classic)
 
 ## Syllamend Classic
 

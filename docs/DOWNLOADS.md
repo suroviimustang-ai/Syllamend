@@ -1,7 +1,18 @@
 # Download and install
 
+## Syllamend Avalonia preview
 
-This guide covers **Syllamend 0.9.0**. A normal installation needs no separate Python,
+[Download the compact Windows 10/11 x64 installer](https://github.com/suroviimustang-ai/Syllamend/releases/download/avalonia-v0.6.0/Syllamend-Avalonia-Setup-0.6.0-Compact-win-x64.exe) · [SHA-256](https://github.com/suroviimustang-ai/Syllamend/releases/download/avalonia-v0.6.0/Syllamend-Avalonia-Setup-0.6.0-Compact-win-x64.exe.sha256) · [Release notes](https://github.com/suroviimustang-ai/Syllamend/releases/tag/avalonia-v0.6.0)
+
+The unsigned **0.6.0 Preview** runs alongside Classic. It includes a sample
+recording, speech detection and basic cleanup. Use **Models** in the app to
+install optional packs for transcription and neural cleanup.
+See the [setup guide](../avalonia/README.md#install-the-windows-preview)
+and [feature comparison](../avalonia/PORTING.md).
+
+## Syllamend Classic
+
+The following steps cover **Syllamend 0.9.0**. A normal installation needs no separate Python,
 Git, Windows terminal, API keys or dedicated graphics card. The interface starts
 in English on Windows, macOS and Linux. Choose **Русский** in the top bar to
 switch immediately; the setting is saved. Transcription language is independent.
