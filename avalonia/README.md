@@ -4,6 +4,10 @@ Restore a recording, mark speech and edit a timed transcript in one Windows
 workspace. The preview installs alongside [Syllamend Classic](../README.md)
 and uses its own preferences and model folder.
 
+[**Explore the interactive feature map**](https://suroviimustang-ai.github.io/Syllamend/)
+to see how a recording moves from cleanup to a timed transcript and what
+each export contains. The guide runs in your browser without an installation.
+
 ![The English Avalonia workspace with five detected phrases, A/B waveforms and an editable transcript](screenshots/wave-en.png)
 
 [Release downloads](https://github.com/suroviimustang-ai/Syllamend/releases/tag/avalonia-v0.6.0) ·

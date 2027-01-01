@@ -6,8 +6,8 @@
   },
   {
     "path": ".gitattributes",
-    "bytes": 289,
-    "sha256": "b83124b3ebb44d11da9011b9ece2716e2ed9aedfc139e3a41840aa606105b956"
+    "bytes": 308,
+    "sha256": "ef0788c3edfee604e3188ac61747aee701ee59e99df6468e5f2c5917aaef66fa"
   },
   {
     "path": ".github/ISSUE_TEMPLATE/bug_report.yml",
@@ -61,8 +61,8 @@
   },
   {
     "path": "README.md",
-    "bytes": 13860,
-    "sha256": "77d1547b3b878f7dcef2e5f424b8cd2d3cfc9147f0e3d90e2b4a2355df9265ca"
+    "bytes": 14253,
+    "sha256": "c20025d930b72bfd2ba3d94b548316b77b0aa044a3941e32a18ba50f73e045cc"
   },
   {
     "path": "SECURITY.md",
@@ -461,8 +461,8 @@
   },
   {
     "path": "avalonia/README.md",
-    "bytes": 20716,
-    "sha256": "112c34ba93c61e318936428378d7b86639455c11cb771a8ce93a78d13354e340"
+    "bytes": 20958,
+    "sha256": "311c9e87eab7d7f0b8aa46075e5cb954b1c6c400a54611240f099865f6fcaaef"
   },
   {
     "path": "avalonia/build.ps1",
@@ -888,6 +888,11 @@
     "path": "docs/STRONG_NOISE_DEMO.md",
     "bytes": 17811,
     "sha256": "665b47829bf555882a30a50796b5d0d77c3a5b043ade586a511bae55c70f6ef7"
+  },
+  {
+    "path": "docs/feature-map/index.html",
+    "bytes": 93855,
+    "sha256": "f587f6728dabf7a56a67f891fd24c642daa6c1c6a88bd86d04bf50ab9188c904"
   },
   {
     "path": "licenses/CLAP/APACHE-2.0.txt",
@@ -1711,8 +1716,8 @@
   },
   {
     "path": "tools/export_public.py",
-    "bytes": 10348,
-    "sha256": "a59c9b16993841e264bbc983f3884652c75e408046228f41bfb15214a990ba5b"
+    "bytes": 10378,
+    "sha256": "8fade322fe29b7d3b128cdfe9fb17816b0328f660159550a65854b2efc2c376e"
   },
   {
     "path": "tools/finalize_flexsed_release.py",

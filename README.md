@@ -10,6 +10,7 @@
 </p>
 
 <p align="center">
+  <a href="https://suroviimustang-ai.github.io/Syllamend/"><strong>Interactive feature map</strong></a> ·
   <a href="docs/DOWNLOADS.md">Download &amp; install</a> ·
   <a href="docs/BUILDING.md">Build the app</a> ·
   <a href="docs/MODULES.md">All modules</a> ·
@@ -37,6 +38,11 @@
 sessions, recovery, reusable filter chains, transcript search and side-by-side
 intelligibility scores. It runs alongside Classic. The compact Windows build
 offers ten optional model packs through **Models**.
+
+Explore the [cleanup chain](https://suroviimustang-ai.github.io/Syllamend/#clean),
+[speech-to-text workflow](https://suroviimustang-ai.github.io/Syllamend/#speech)
+and [available models](https://suroviimustang-ai.github.io/Syllamend/#engine)
+in your browser before installing the app.
 
 [![Syllamend Avalonia with speech markers, before and after waveforms, and a timed English transcript](avalonia/screenshots/wave-en.png)](avalonia/README.md)
 

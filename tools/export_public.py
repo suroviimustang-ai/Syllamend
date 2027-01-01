@@ -63,6 +63,7 @@ TOOLS = (
     "windows_runtime.py",
 )
 DOCS = (
+    "feature-map/index.html",
     "ARCHITECTURE.md",
     "RELEASING.md",
     "LICENSES.md",
